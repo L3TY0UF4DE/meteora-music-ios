@@ -5,16 +5,28 @@ struct MeteoraMusicApp: App {
     @StateObject private var sessionStore = SessionStore()
     @StateObject private var player = AudioPlayer()
     @StateObject private var navigation = AppNavigation()
+    @StateObject private var launchExperience = LaunchExperience()
+    @StateObject private var toasts = ToastCenter()
 
     var body: some Scene {
         WindowGroup {
-            RootView()
-                .environmentObject(sessionStore)
-                .environmentObject(player)
-                .environmentObject(player.clock)
-                .environmentObject(navigation)
-                .tint(Theme.accent)
-                .preferredColorScheme(.dark)
+            ZStack(alignment: .top) {
+                RootView()
+                ToastHost()
+                if launchExperience.isPresented {
+                    LaunchSplashView()
+                        .transition(.opacity)
+                        .zIndex(20)
+                }
+            }
+            .environmentObject(sessionStore)
+            .environmentObject(player)
+            .environmentObject(player.clock)
+            .environmentObject(navigation)
+            .environmentObject(toasts)
+            .tint(Theme.accent)
+            .preferredColorScheme(.dark)
+            .onAppear { launchExperience.start() }
         }
     }
 }

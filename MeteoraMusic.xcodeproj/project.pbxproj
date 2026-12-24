@@ -8,7 +8,9 @@
 
 /* Begin PBXBuildFile section */
 		A041EAEE7ECAC283A7A640AF /* AudioStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACFB1844BAEAAC5B30023105 /* AudioStats.swift */; };
+		A0E81DA596B9CA9D77699AC1 /* ToastCenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4BB134E1A7158B647C90412 /* ToastCenter.swift */; };
 		A0FA606A167E74D5D801E9CD /* QueueMenuItems.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3D01D25D9DE370FBB5EB920 /* QueueMenuItems.swift */; };
+		A1934C154167BCE394E3C8EA /* QueueSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADCE769B1DEFF487E559C672 /* QueueSheetView.swift */; };
 		A1C94F99932385D26C4AC6F6 /* ArtworkLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC11AD7C3B3341942DCB3B4F /* ArtworkLoader.swift */; };
 		A25A8CF1BB4B5B9871DFAE25 /* Shared.swift in Sources */ = {isa = PBXBuildFile; fileRef = A13D05C3338C2455279440BD /* Shared.swift */; };
 		A2713F26A67BCEA30E8C1F50 /* LibraryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEBD7C0D878B8F14C8C17849 /* LibraryStore.swift */; };
@@ -19,6 +21,7 @@
 		A4B3783B5769341D60E49CF5 /* MeteoraMusicApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A82CD743043AB438ECAB2180 /* MeteoraMusicApp.swift */; };
 		A528D398961856C6DE4A27BB /* ArtistsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE4AD4D45DF513A820B9C945 /* ArtistsView.swift */; };
 		A573E89F1EF35DED4332501A /* AlbumDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF6D3F88D6ACEC443D7D91E0 /* AlbumDetailView.swift */; };
+		A60991E1A1378CA16A499013 /* meteora-startup.wav in Resources */ = {isa = PBXBuildFile; fileRef = A4CFDB5F4120DACD90C401B7 /* meteora-startup.wav */; };
 		A617B5A270E38CA494A9062E /* AppTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABDCA2824CB96EF1E8E0D114 /* AppTokens.swift */; };
 		A78BE6E12F5630B95DF25CCA /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9C4093B7E561D35D82E8472 /* HomeView.swift */; };
 		A8EF0AAD5735328C127BB002 /* SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAFBB293F3810D0E0B6AA2F5 /* SessionStore.swift */; };
@@ -33,6 +36,7 @@
 		AE493AC8BA7E2529018D10C0 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A51A352CD28349752890BB42 /* LoginView.swift */; };
 		AF0321479657734311C9B455 /* NowPlayingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A72C4B9A0F3D5C1385C5BF8A /* NowPlayingView.swift */; };
 		AF38564EA1F729BD55B1FB0D /* CredentialStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A91590F76C399097E32F1F57 /* CredentialStore.swift */; };
+		AF671C5D64AE00958A1BD014 /* LaunchExperience.swift in Sources */ = {isa = PBXBuildFile; fileRef = A719D2B85B6C76F3FEE02D4A /* LaunchExperience.swift */; };
 		AF7FE3C6BE51A741DBA187CB /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0E32830A3265C7E1A7177CD /* SearchView.swift */; };
 		AFE182E206BE61A9BCD37FDB /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACDAB2674474CDAB98971B21 /* MainTabView.swift */; };
 /* End PBXBuildFile section */
@@ -45,11 +49,14 @@
 		A3D01D25D9DE370FBB5EB920 /* QueueMenuItems.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueueMenuItems.swift; sourceTree = "<group>"; };
 		A3E5DDAE5FE0A65590406E25 /* LyricsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LyricsService.swift; sourceTree = "<group>"; };
 		A4B0152FAFA0B18D8A6A3C4C /* JellyfinClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JellyfinClient.swift; sourceTree = "<group>"; };
+		A4BB134E1A7158B647C90412 /* ToastCenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToastCenter.swift; sourceTree = "<group>"; };
+		A4CFDB5F4120DACD90C401B7 /* meteora-startup.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = meteora-startup.wav; sourceTree = "<group>"; };
 		A4E6E1866B42CB4EA8C3CB6E /* MiniPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniPlayer.swift; sourceTree = "<group>"; };
 		A4F7FDE378E055620C5268C7 /* MeteoraMusic.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MeteoraMusic.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A51A352CD28349752890BB42 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
 		A5ED09A91F3835AA93D75FF3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A6A8422D92385AD0C6DF4E97 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A719D2B85B6C76F3FEE02D4A /* LaunchExperience.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchExperience.swift; sourceTree = "<group>"; };
 		A72C4B9A0F3D5C1385C5BF8A /* NowPlayingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowPlayingView.swift; sourceTree = "<group>"; };
 		A82CD743043AB438ECAB2180 /* MeteoraMusicApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeteoraMusicApp.swift; sourceTree = "<group>"; };
 		A91590F76C399097E32F1F57 /* CredentialStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CredentialStore.swift; sourceTree = "<group>"; };
@@ -63,6 +70,7 @@
 		AC11AD7C3B3341942DCB3B4F /* ArtworkLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkLoader.swift; sourceTree = "<group>"; };
 		ACDAB2674474CDAB98971B21 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
 		ACFB1844BAEAAC5B30023105 /* AudioStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioStats.swift; sourceTree = "<group>"; };
+		ADCE769B1DEFF487E559C672 /* QueueSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueueSheetView.swift; sourceTree = "<group>"; };
 		AE4AD4D45DF513A820B9C945 /* ArtistsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtistsView.swift; sourceTree = "<group>"; };
 		AEBD7C0D878B8F14C8C17849 /* LibraryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryStore.swift; sourceTree = "<group>"; };
 		AEF8D0A024BA7C4A7CFFF8B4 /* JellyfinModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JellyfinModels.swift; sourceTree = "<group>"; };
@@ -99,7 +107,8 @@
 			isa = PBXGroup;
 			children = (
 				A6A8422D92385AD0C6DF4E97,
-				A5ED09A91F3835AA93D75FF3
+				A5ED09A91F3835AA93D75FF3,
+				A4CFDB5F4120DACD90C401B7
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -150,7 +159,8 @@
 			children = (
 				ABDCA2824CB96EF1E8E0D114,
 				AC11AD7C3B3341942DCB3B4F,
-				AEBD7C0D878B8F14C8C17849
+				AEBD7C0D878B8F14C8C17849,
+				A4BB134E1A7158B647C90412
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -166,11 +176,13 @@
 				AFB00656B3C02B87AB7E1001,
 				AE4AD4D45DF513A820B9C945,
 				A9C4093B7E561D35D82E8472,
+				A719D2B85B6C76F3FEE02D4A,
 				A51A352CD28349752890BB42,
 				ACDAB2674474CDAB98971B21,
 				A4E6E1866B42CB4EA8C3CB6E,
 				A72C4B9A0F3D5C1385C5BF8A,
 				A3D01D25D9DE370FBB5EB920,
+				ADCE769B1DEFF487E559C672,
 				A0E32830A3265C7E1A7177CD,
 				A339D45A1FE4BB405E527BDC,
 				A13D05C3338C2455279440BD,
@@ -209,15 +221,18 @@
 				A617B5A270E38CA494A9062E /* in Sources */,
 				A1C94F99932385D26C4AC6F6 /* in Sources */,
 				A2713F26A67BCEA30E8C1F50 /* in Sources */,
+				A0E81DA596B9CA9D77699AC1 /* in Sources */,
 				A573E89F1EF35DED4332501A /* in Sources */,
 				ACACA853351E8224315F2D7D /* in Sources */,
 				A528D398961856C6DE4A27BB /* in Sources */,
 				A78BE6E12F5630B95DF25CCA /* in Sources */,
+				AF671C5D64AE00958A1BD014 /* in Sources */,
 				AE493AC8BA7E2529018D10C0 /* in Sources */,
 				AFE182E206BE61A9BCD37FDB /* in Sources */,
 				AD434F3F193924F038347183 /* in Sources */,
 				AF0321479657734311C9B455 /* in Sources */,
 				A0FA606A167E74D5D801E9CD /* in Sources */,
+				A1934C154167BCE394E3C8EA /* in Sources */,
 				AF7FE3C6BE51A741DBA187CB /* in Sources */,
 				ACC74740DC511FDEC08A0BB7 /* in Sources */,
 				A25A8CF1BB4B5B9871DFAE25 /* in Sources */,
@@ -233,6 +248,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A48C9D3294803081BDFE231F /* in Resources */,
+				A60991E1A1378CA16A499013 /* in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

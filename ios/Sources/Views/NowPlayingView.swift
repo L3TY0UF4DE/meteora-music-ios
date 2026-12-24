@@ -15,6 +15,7 @@ struct NowPlayingView: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var showLyrics = false
+    @State private var showQueue = false
     @State private var lyricsState: LyricsViewState = .idle
     @State private var lyricsTrackID: String?
 
@@ -63,6 +64,9 @@ struct NowPlayingView: View {
             guard showLyrics, let track else { return }
             if lyricsTrackID == track.id, case .loaded = lyricsState { return }
             await loadLyrics(for: track)
+        }
+        .sheet(isPresented: $showQueue) {
+            QueueSheetView()
         }
     }
 
@@ -192,9 +196,21 @@ struct NowPlayingView: View {
 
             Spacer(minLength: 8)
 
-            Color.clear
-                .frame(width: 40, height: 40)
-                .accessibilityHidden(true)
+            Button {
+                showQueue = true
+            } label: {
+                Image(systemName: "list.bullet")
+                    .font(.system(size: 15, weight: .bold))
+                    .foregroundStyle(.white.opacity(0.92))
+                    .frame(width: 40, height: 40)
+                    .background(.white.opacity(0.11), in: Circle())
+                    .overlay {
+                        Circle().strokeBorder(.white.opacity(0.12), lineWidth: 0.8)
+                    }
+                    .contentShape(Circle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("View queue")
         }
         .padding(.top, 4)
     }

@@ -16,6 +16,7 @@ struct QueueMenuItems: View {
     @EnvironmentObject private var player: AudioPlayer
     @EnvironmentObject private var navigation: AppNavigation
     @EnvironmentObject private var sessionStore: SessionStore
+    @EnvironmentObject private var toasts: ToastCenter
 
     var body: some View {
         Button { perform(.playNext) } label: {
@@ -38,6 +39,7 @@ struct QueueMenuItems: View {
             }
             guard !items.isEmpty else { return }
 
+            let wasIdle = player.currentItem == nil
             let openNowPlaying: Bool
             switch placement {
             case .playNext:
@@ -48,6 +50,23 @@ struct QueueMenuItems: View {
                 openNowPlaying = player.addToQueue(items)
             }
             if openNowPlaying { navigation.showNowPlaying = true }
+
+            let confirmation: String
+            switch placement {
+            case .playNext:
+                confirmation = wasIdle ? "Playing now" : "Playing next"
+            case .afterCurrentAlbum:
+                confirmation = wasIdle ? "Playing now" : "Playing after this album"
+            case .addToQueue:
+                if wasIdle {
+                    confirmation = "Added — playing now"
+                } else if items.count == 1 {
+                    confirmation = "Added to queue"
+                } else {
+                    confirmation = "Added \(items.count) tracks to queue"
+                }
+            }
+            toasts.show(confirmation)
         }
     }
 }

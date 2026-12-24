@@ -41,6 +41,7 @@ struct MiniPlayer: View {
             }
             .buttonStyle(.plain)
             .accessibilityHint("Opens Now Playing")
+            .accessibilityIdentifier("mini-player-open")
 
             Button {
                 player.togglePlayPause()
