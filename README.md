@@ -62,11 +62,15 @@ METEORA_PASS=secret \
 ./Tools/run_simulator.sh
 ```
 
-## Install on your iPhone (from source)
+## Install on your iPhone
 
-**No IPA is published on GitHub.** This repository has no provisioning profile,
-signing certificate, device UDID or other device-specific artifact. Xcode signs
-the app locally with your own Apple ID.
+**Unsigned IPA:** the [latest GitHub Release](https://github.com/L3TY0UF4DE/meteora-music-ios/releases/latest) includes
+`Meteora.Music.1.0-unsigned.ipa`. It is **unsigned** — no signing certificate,
+provisioning profile, team ID, device UDID or other device-specific data — and
+therefore will not install on an iPhone as-is. Re-sign it with your own Apple ID
+using Xcode, AltStore, Sideloadly, or a similar tool before installing.
+
+Or build and sign from source:
 
 1. Clone this repository and open `MeteoraMusic.xcodeproj` in Xcode.
 2. Select the **MeteoraMusic** scheme. In **Signing & Capabilities**, choose your
