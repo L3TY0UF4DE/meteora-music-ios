@@ -164,6 +164,7 @@ struct SearchView: View {
                             AlbumCard(album: album, client: client, width: 148)
                         }
                         .buttonStyle(PressableCardButtonStyle())
+                        .contextMenu { QueueMenuItems(album: album) }
                     }
                 }
                 .padding(.horizontal, 20)
@@ -192,6 +193,7 @@ struct SearchView: View {
                         .padding(.horizontal, 14)
                     }
                     .buttonStyle(.plain)
+                    .contextMenu { QueueMenuItems(songs: [song]) }
 
                     if song.id != results.songs.last?.id {
                         Divider()

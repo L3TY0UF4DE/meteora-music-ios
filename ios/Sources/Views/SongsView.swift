@@ -114,6 +114,7 @@ struct SongsView: View {
                             .padding(.horizontal, 20)
                         }
                         .buttonStyle(.plain)
+                        .contextMenu { QueueMenuItems(songs: [item.song]) }
 
                         if item.id != section.items.last?.id {
                             Divider()

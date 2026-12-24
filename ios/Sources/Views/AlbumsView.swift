@@ -69,6 +69,7 @@ struct AlbumsView: View {
                                 AlbumCard(album: album, client: client, width: cardWidth)
                             }
                             .buttonStyle(PressableCardButtonStyle())
+                            .contextMenu { QueueMenuItems(album: album) }
                         }
                     }
                 }

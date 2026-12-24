@@ -293,6 +293,7 @@ struct ArtistDetailView: View {
                             AlbumCard(album: album, client: client, width: 156)
                         }
                         .buttonStyle(PressableCardButtonStyle())
+                        .contextMenu { QueueMenuItems(album: album) }
                     }
                 }
                 .padding(.horizontal, 20)
@@ -320,6 +321,7 @@ struct ArtistDetailView: View {
                         .padding(.horizontal, 14)
                     }
                     .buttonStyle(.plain)
+                    .contextMenu { QueueMenuItems(songs: [song]) }
 
                     if song.id != songs.last?.id {
                         Divider()

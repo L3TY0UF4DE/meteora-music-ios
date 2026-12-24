@@ -23,6 +23,7 @@ Android and Linux versions live in their own repositories.
   while the track plays; tapping a timed line seeks to that point. Plain lyrics
   and "Lyrics not found" / retry / error states are included.
 - Full-width mini player with artwork, progress and a whole-bar tap target.
+- **Queue controls:** long-press any album or song (or use the ⋯ menu on an album page) for **Play Next** (the whole album for album cards), **Play After Current Album**, and **Add to Queue**.
 - Background audio, lock-screen and Control Center controls via MediaPlayer.
 - **Jellyfin dashboard reporting:** starts, 8-second progress heartbeats,
   pause/resume, seeks, track changes and stops go to `/Sessions/Playing`, so the

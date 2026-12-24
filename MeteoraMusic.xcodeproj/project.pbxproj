@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		A041EAEE7ECAC283A7A640AF /* AudioStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACFB1844BAEAAC5B30023105 /* AudioStats.swift */; };
+		A0FA606A167E74D5D801E9CD /* QueueMenuItems.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3D01D25D9DE370FBB5EB920 /* QueueMenuItems.swift */; };
 		A1C94F99932385D26C4AC6F6 /* ArtworkLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC11AD7C3B3341942DCB3B4F /* ArtworkLoader.swift */; };
 		A25A8CF1BB4B5B9871DFAE25 /* Shared.swift in Sources */ = {isa = PBXBuildFile; fileRef = A13D05C3338C2455279440BD /* Shared.swift */; };
 		A2713F26A67BCEA30E8C1F50 /* LibraryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEBD7C0D878B8F14C8C17849 /* LibraryStore.swift */; };
@@ -41,6 +42,7 @@
 		A13D05C3338C2455279440BD /* Shared.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared.swift; sourceTree = "<group>"; };
 		A222C1E18C08851E13B1468D /* AppNavigation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppNavigation.swift; sourceTree = "<group>"; };
 		A339D45A1FE4BB405E527BDC /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		A3D01D25D9DE370FBB5EB920 /* QueueMenuItems.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueueMenuItems.swift; sourceTree = "<group>"; };
 		A3E5DDAE5FE0A65590406E25 /* LyricsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LyricsService.swift; sourceTree = "<group>"; };
 		A4B0152FAFA0B18D8A6A3C4C /* JellyfinClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JellyfinClient.swift; sourceTree = "<group>"; };
 		A4E6E1866B42CB4EA8C3CB6E /* MiniPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniPlayer.swift; sourceTree = "<group>"; };
@@ -168,6 +170,7 @@
 				ACDAB2674474CDAB98971B21,
 				A4E6E1866B42CB4EA8C3CB6E,
 				A72C4B9A0F3D5C1385C5BF8A,
+				A3D01D25D9DE370FBB5EB920,
 				A0E32830A3265C7E1A7177CD,
 				A339D45A1FE4BB405E527BDC,
 				A13D05C3338C2455279440BD,
@@ -214,6 +217,7 @@
 				AFE182E206BE61A9BCD37FDB /* in Sources */,
 				AD434F3F193924F038347183 /* in Sources */,
 				AF0321479657734311C9B455 /* in Sources */,
+				A0FA606A167E74D5D801E9CD /* in Sources */,
 				AF7FE3C6BE51A741DBA187CB /* in Sources */,
 				ACC74740DC511FDEC08A0BB7 /* in Sources */,
 				A25A8CF1BB4B5B9871DFAE25 /* in Sources */,

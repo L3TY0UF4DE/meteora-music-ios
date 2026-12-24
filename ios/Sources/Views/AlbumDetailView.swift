@@ -47,6 +47,17 @@ struct AlbumDetailView: View {
         .background(AppBackground())
         .navigationTitle(album.name)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Menu {
+                    QueueMenuItems(album: album)
+                } label: {
+                    Image(systemName: "ellipsis.circle")
+                        .font(.system(size: 15, weight: .semibold))
+                }
+                .accessibilityLabel("Album options")
+            }
+        }
         .task { await load() }
     }
 
@@ -184,6 +195,7 @@ struct AlbumDetailView: View {
                             play(trackAt: index)
                         }
                         .padding(.horizontal, 6)
+                        .contextMenu { QueueMenuItems(songs: [track]) }
 
                         if track.id != tracks.last?.id {
                             Divider()

@@ -134,6 +134,7 @@ struct HomeView: View {
                                     AlbumCard(album: album, client: client, width: 154)
                                 }
                                 .buttonStyle(PressableCardButtonStyle())
+                                .contextMenu { QueueMenuItems(album: album) }
                             }
                         }
                         .padding(.horizontal, 20)
