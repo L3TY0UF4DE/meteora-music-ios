@@ -73,6 +73,7 @@ struct ArtistsView: View {
                         .buttonStyle(PressableCardButtonStyle())
                     }
                 }
+                MiniPlayerBottomSpacer()
             }
             .padding(.horizontal, 20)
             .padding(.top, 2)
@@ -213,6 +214,7 @@ struct ArtistDetailView: View {
                         songsSection
                     }
                 }
+                MiniPlayerBottomSpacer()
             }
             .padding(.bottom, 34)
         }

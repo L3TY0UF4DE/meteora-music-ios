@@ -134,3 +134,18 @@ private struct MiniPlayerProgressBar: View {
         .accessibilityHidden(true)
     }
 }
+
+
+/// Extra scrollable space so the last row can clear the mini player.
+/// The tab scaffold supplies the player as a bottom safe-area inset; these
+/// scroll views don't pick that extra inset up on iOS 26, so add an in-content
+/// spacer (only while the mini player is actually visible).
+struct MiniPlayerBottomSpacer: View {
+    @EnvironmentObject private var player: AudioPlayer
+
+    var body: some View {
+        if player.currentItem != nil {
+            Color.clear.frame(height: 70)
+        }
+    }
+}

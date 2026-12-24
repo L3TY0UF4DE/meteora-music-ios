@@ -124,6 +124,7 @@ struct SongsView: View {
                         }
                     }
                 }
+                MiniPlayerBottomSpacer()
             }
             .padding(.bottom, 26)
         }

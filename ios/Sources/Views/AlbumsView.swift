@@ -72,6 +72,7 @@ struct AlbumsView: View {
                             .contextMenu { QueueMenuItems(album: album) }
                         }
                     }
+                    MiniPlayerBottomSpacer()
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 4)

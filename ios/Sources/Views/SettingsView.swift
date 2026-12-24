@@ -179,6 +179,7 @@ struct SettingsView: View {
                         .frame(maxWidth: .infinity)
                 }
                 .padding(.top, 2)
+                MiniPlayerBottomSpacer()
             }
             .padding(.horizontal, 20)
             .padding(.top, 6)

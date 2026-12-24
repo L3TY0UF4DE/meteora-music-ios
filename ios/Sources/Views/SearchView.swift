@@ -27,6 +27,7 @@ struct SearchView: View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 28) {
                 content
+                MiniPlayerBottomSpacer()
             }
             .padding(.horizontal, 20)
             .padding(.top, 6)

@@ -40,6 +40,7 @@ struct AlbumDetailView: View {
                 }
 
                 trackSection
+                MiniPlayerBottomSpacer()
             }
             .padding(.horizontal, 20)
             .padding(.bottom, 34)

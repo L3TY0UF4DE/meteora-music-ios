@@ -144,6 +144,7 @@ struct HomeView: View {
                 }
 
                 browseSection
+                MiniPlayerBottomSpacer()
             }
             .padding(.horizontal, 20)
             .padding(.top, 8)
