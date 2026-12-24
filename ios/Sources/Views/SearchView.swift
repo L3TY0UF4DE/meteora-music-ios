@@ -6,6 +6,7 @@ struct SearchView: View {
     @EnvironmentObject private var sessionStore: SessionStore
     @EnvironmentObject private var player: AudioPlayer
     @EnvironmentObject private var navigation: AppNavigation
+    @EnvironmentObject private var library: LibraryStore
 
     @State private var query = ""
     @State private var results = SearchResults()
@@ -19,7 +20,7 @@ struct SearchView: View {
     }
 
     private var taskID: String {
-        "\(query)|\(retryNonce)"
+        "\(query)|\(retryNonce)|\(library.selectedLibraryID ?? "all-libraries")"
     }
 
     var body: some View {
@@ -223,7 +224,11 @@ struct SearchView: View {
         do {
             try await Task.sleep(nanoseconds: 280_000_000)
             guard !Task.isCancelled else { return }
-            let found = try await client.search(term: term, userID: userID)
+            let found = try await client.search(
+                term: term,
+                userID: userID,
+                libraryID: library.selectedLibraryID
+            )
             guard !Task.isCancelled else { return }
             results = found
             hasSearched = true

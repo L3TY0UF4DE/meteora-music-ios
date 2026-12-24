@@ -118,17 +118,25 @@ struct JellyfinClient: Sendable {
         try await get("System/Info/Public")
     }
 
-    func albums(userID: String) async throws -> [MediaItem] {
+    /// The user's libraries (Jellyfin calls these "views"). Callers filter on
+    /// `collectionType == "music"` for the music-only apps.
+    func libraries(userID: String) async throws -> [JellyfinLibrary] {
+        let response: UserViewsResponse = try await get("Users/\(userID)/Views")
+        return response.items
+    }
+
+    func albums(userID: String, libraryID: String? = nil) async throws -> [MediaItem] {
         try await allItems(
             userID: userID,
             types: "MusicAlbum",
             sortBy: "SortName",
-            fields: "ProductionYear,AlbumArtist"
+            fields: "ProductionYear,AlbumArtist",
+            libraryID: libraryID
         )
     }
 
-    func recentAlbums(userID: String, limit: Int = 12) async throws -> [MediaItem] {
-        let result: ItemQueryResult = try await get("Items", query: [
+    func recentAlbums(userID: String, limit: Int = 12, libraryID: String? = nil) async throws -> [MediaItem] {
+        var query = [
             URLQueryItem(name: "userId", value: userID),
             URLQueryItem(name: "IncludeItemTypes", value: "MusicAlbum"),
             URLQueryItem(name: "Recursive", value: "true"),
@@ -138,20 +146,25 @@ struct JellyfinClient: Sendable {
             URLQueryItem(name: "ImageTypeLimit", value: "1"),
             URLQueryItem(name: "EnableImageTypes", value: "Primary"),
             URLQueryItem(name: "Limit", value: "\(limit)")
-        ])
+        ]
+        if let libraryID, !libraryID.isEmpty {
+            query.append(URLQueryItem(name: "ParentId", value: libraryID))
+        }
+        let result: ItemQueryResult = try await get("Items", query: query)
         return result.items
     }
 
-    func artists(userID: String) async throws -> [MediaItem] {
-        try await allItems(userID: userID, types: "MusicArtist", sortBy: "SortName", fields: nil)
+    func artists(userID: String, libraryID: String? = nil) async throws -> [MediaItem] {
+        try await allItems(userID: userID, types: "MusicArtist", sortBy: "SortName", fields: nil, libraryID: libraryID)
     }
 
-    func songs(userID: String) async throws -> [MediaItem] {
+    func songs(userID: String, libraryID: String? = nil) async throws -> [MediaItem] {
         try await allItems(
             userID: userID,
             types: "Audio",
             sortBy: "SortName",
-            fields: "MediaSources,MediaStreams,AlbumArtist,ProductionYear"
+            fields: "MediaSources,MediaStreams,AlbumArtist,ProductionYear",
+            libraryID: libraryID
         )
     }
 
@@ -181,17 +194,19 @@ struct JellyfinClient: Sendable {
         }
     }
 
-    func search(term: String, userID: String) async throws -> SearchResults {
+    func search(term: String, userID: String, libraryID: String? = nil) async throws -> SearchResults {
         async let artists = searchItems(
-            term: term, userID: userID, types: "MusicArtist", fields: nil, limit: 8
+            term: term, userID: userID, types: "MusicArtist", fields: nil, limit: 8,
+            libraryID: libraryID
         )
         async let albums = searchItems(
             term: term, userID: userID, types: "MusicAlbum",
-            fields: "ProductionYear,AlbumArtist", limit: 12
+            fields: "ProductionYear,AlbumArtist", limit: 12, libraryID: libraryID
         )
         async let songs = searchItems(
             term: term, userID: userID, types: "Audio",
-            fields: "MediaSources,MediaStreams,AlbumArtist,ProductionYear", limit: 20
+            fields: "MediaSources,MediaStreams,AlbumArtist,ProductionYear", limit: 20,
+            libraryID: libraryID
         )
         return try await SearchResults(
             artists: artists, albums: albums, songs: songs
@@ -203,7 +218,8 @@ struct JellyfinClient: Sendable {
         userID: String,
         types: String,
         fields: String?,
-        limit: Int
+        limit: Int,
+        libraryID: String? = nil
     ) async throws -> [MediaItem] {
         var query = [
             URLQueryItem(name: "userId", value: userID),
@@ -219,6 +235,9 @@ struct JellyfinClient: Sendable {
         if let fields {
             query.append(URLQueryItem(name: "Fields", value: fields))
         }
+        if let libraryID, !libraryID.isEmpty {
+            query.append(URLQueryItem(name: "ParentId", value: libraryID))
+        }
         let result: ItemQueryResult = try await get("Items", query: query)
         return result.items
     }
@@ -229,7 +248,8 @@ struct JellyfinClient: Sendable {
         userID: String,
         types: String,
         sortBy: String,
-        fields: String?
+        fields: String?,
+        libraryID: String? = nil
     ) async throws -> [MediaItem] {
         let pageSize = 500
         var items: [MediaItem] = []
@@ -248,6 +268,9 @@ struct JellyfinClient: Sendable {
             ]
             if let fields {
                 query.append(URLQueryItem(name: "Fields", value: fields))
+            }
+            if let libraryID, !libraryID.isEmpty {
+                query.append(URLQueryItem(name: "ParentId", value: libraryID))
             }
 
             let result: ItemQueryResult = try await get("Items", query: query)

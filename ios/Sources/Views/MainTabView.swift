@@ -20,43 +20,64 @@ struct MainTabView: View {
         _library = StateObject(wrappedValue: LibraryStore(client: client, userID: session.userID))
     }
 
+    private var isLoadingLibraries: Bool {
+        switch library.librariesState {
+        case .idle: return true
+        case .loading: return library.libraries.isEmpty
+        default: return false
+        }
+    }
+
     var body: some View {
-        TabView(selection: $navigation.selectedTab) {
-            TabScaffold(client: client, showNowPlaying: $navigation.showNowPlaying) {
-                HomeView(client: client)
-            }
-            .tabItem { Label("Home", systemImage: "house.fill") }
-            .tag(AppTab.home)
+        Group {
+            if isLoadingLibraries {
+                ZStack {
+                    AppBackground()
+                    LoadingStateView(title: "Finding your libraries…")
+                }
+            } else {
+                TabView(selection: $navigation.selectedTab) {
+                    TabScaffold(client: client, showNowPlaying: $navigation.showNowPlaying) {
+                        HomeView(client: client)
+                    }
+                    .tabItem { Label("Home", systemImage: "house.fill") }
+                    .tag(AppTab.home)
 
-            TabScaffold(client: client, showNowPlaying: $navigation.showNowPlaying) {
-                AlbumsView(client: client)
-            }
-            .tabItem { Label("Albums", systemImage: "square.stack.fill") }
-            .tag(AppTab.albums)
+                    TabScaffold(client: client, showNowPlaying: $navigation.showNowPlaying) {
+                        AlbumsView(client: client)
+                    }
+                    .tabItem { Label("Albums", systemImage: "square.stack.fill") }
+                    .tag(AppTab.albums)
 
-            TabScaffold(client: client, showNowPlaying: $navigation.showNowPlaying) {
-                SearchView(client: client)
-            }
-            .tabItem { Label("Search", systemImage: "magnifyingglass") }
-            .tag(AppTab.search)
+                    TabScaffold(client: client, showNowPlaying: $navigation.showNowPlaying) {
+                        SearchView(client: client)
+                    }
+                    .tabItem { Label("Search", systemImage: "magnifyingglass") }
+                    .tag(AppTab.search)
 
-            TabScaffold(client: client, showNowPlaying: $navigation.showNowPlaying) {
-                ArtistsView(client: client)
-            }
-            .tabItem { Label("Artists", systemImage: "music.mic") }
-            .tag(AppTab.artists)
+                    TabScaffold(client: client, showNowPlaying: $navigation.showNowPlaying) {
+                        ArtistsView(client: client)
+                    }
+                    .tabItem { Label("Artists", systemImage: "music.mic") }
+                    .tag(AppTab.artists)
 
-            TabScaffold(client: client, showNowPlaying: $navigation.showNowPlaying) {
-                SongsView(client: client)
+                    TabScaffold(client: client, showNowPlaying: $navigation.showNowPlaying) {
+                        SongsView(client: client)
+                    }
+                    .tabItem { Label("Songs", systemImage: "music.note.list") }
+                    .tag(AppTab.songs)
+                }
+                // Recreate the tabs (and their `.task` loaders) after switching
+                // libraries so stale navigation stacks and data don't carry over.
+                .id(library.selectedLibraryID ?? "all-libraries")
+                .environmentObject(library)
+                .tint(Theme.accentBright)
+                .fullScreenCover(isPresented: $navigation.showNowPlaying) {
+                    NowPlayingView()
+                }
             }
-            .tabItem { Label("Songs", systemImage: "music.note.list") }
-            .tag(AppTab.songs)
         }
-        .environmentObject(library)
-        .tint(Theme.accentBright)
-        .fullScreenCover(isPresented: $navigation.showNowPlaying) {
-            NowPlayingView()
-        }
+        .task { await library.loadLibraries() }
     }
 }
 

@@ -82,6 +82,22 @@ struct PublicServerInfo: Decodable {
     let version: String?
 }
 
+
+/// A Jellyfin user view — one of the libraries the account can browse.
+struct JellyfinLibrary: Decodable, Identifiable, Hashable {
+    let id: String
+    let name: String
+    let collectionType: String?
+
+    var isMusic: Bool {
+        collectionType?.caseInsensitiveCompare("music") == .orderedSame
+    }
+}
+
+struct UserViewsResponse: Decodable {
+    let items: [JellyfinLibrary]
+}
+
 // MARK: - Playback reporting
 
 struct JellyfinPlaybackStartInfo: Encodable {

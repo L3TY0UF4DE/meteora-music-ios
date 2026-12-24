@@ -242,6 +242,43 @@ for seed, album in enumerate(ALBUMS):
     )
     ART_BY_ID[artist_id] = ART_BY_ID[album["id"]]
 
+# User-visible libraries ("views"). A server can expose several music
+# libraries; the mock puts three albums in the main library and one in a
+# second music library. The Movies view exists to check the client filters
+# to CollectionType == "music".
+LIBRARIES = [
+    {
+        "Id": "library-music",
+        "Name": "Music",
+        "Type": "CollectionFolder",
+        "CollectionType": "music",
+    },
+    {
+        "Id": "library-night",
+        "Name": "Late Night",
+        "Type": "CollectionFolder",
+        "CollectionType": "music",
+    },
+    {
+        "Id": "library-movies",
+        "Name": "Movies",
+        "Type": "CollectionFolder",
+        "CollectionType": "movies",
+    },
+]
+LIBRARY_ALBUM_IDS = {
+    "library-music": {"album-aurora", "album-paper", "album-static"},
+    "library-night": {"album-nightdrive"},
+    "library-movies": set(),
+}
+LIBRARIES_BY_ID = {library["Id"]: library for library in LIBRARIES}
+LIBRARY_ARTISTS = {
+    library_id: sorted(
+        {album["artist"] for album in ALBUMS if album["id"] in album_ids}
+    )
+    for library_id, album_ids in LIBRARY_ALBUM_IDS.items()
+}
+
 # A synced lyric fixture, one plain fixture, and 404s for the rest so the
 # lyrics screen's three states can be checked without a real server.
 MOCK_LYRICS = {
@@ -363,6 +400,11 @@ class Handler(BaseHTTPRequestHandler):
                 {"ServerName": "Mock Jellyfin", "Version": "12.4", "Id": "mock"}
             )
 
+        if path.startswith("/Users/") and path.endswith("/Views"):
+            return self.send_json(
+                {"Items": LIBRARIES, "TotalRecordCount": len(LIBRARIES)}
+            )
+
         if path == "/Mock/Dashboard":
             return self.send_json(PLAYBACK_STATE)
 
@@ -376,7 +418,18 @@ class Handler(BaseHTTPRequestHandler):
             except ValueError:
                 start, limit = 0, 100000
 
-            if parent:
+            if parent in LIBRARIES_BY_ID:
+                album_ids = LIBRARY_ALBUM_IDS[parent]
+                if include == "MusicAlbum":
+                    items = [a for a in ALBUM_ITEMS if a["Id"] in album_ids]
+                elif include == "MusicArtist":
+                    names = set(LIBRARY_ARTISTS[parent])
+                    items = [a for a in ARTIST_ITEMS if a["Name"] in names]
+                elif include == "Audio":
+                    items = [t for t in TRACK_ITEMS if t["AlbumId"] in album_ids]
+                else:
+                    items = []
+            elif parent:
                 items = [t for t in TRACK_ITEMS if t["AlbumId"] == parent]
             elif include == "MusicAlbum":
                 items = ALBUM_ITEMS

@@ -57,7 +57,8 @@ struct HomeView: View {
         .background(AppBackground())
         .navigationTitle("Home")
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                libraryMenu
                 NavigationLink {
                     SettingsView()
                 } label: {
@@ -68,6 +69,45 @@ struct HomeView: View {
             }
         }
         .task { await library.loadRecentAlbums() }
+    }
+
+    /// Sits immediately to the left of Settings in the Home toolbar. Each
+    /// entry is one of the server's music libraries; the current one is ticked.
+    private var libraryMenu: some View {
+        Menu {
+            Section("Switch Library") {
+                if library.libraries.isEmpty {
+                    switch library.librariesState {
+                    case .failed(let message):
+                        Text(message)
+                        Button {
+                            Task { await library.loadLibraries() }
+                        } label: {
+                            Label("Try Again", systemImage: "arrow.clockwise")
+                        }
+                    default:
+                        Text("No music libraries found")
+                    }
+                } else {
+                    ForEach(library.libraries) { item in
+                        Button {
+                            library.selectLibrary(item.id)
+                        } label: {
+                            Label(
+                                item.name,
+                                systemImage: item.id == library.selectedLibraryID
+                                    ? "checkmark.circle.fill"
+                                    : "circle"
+                            )
+                        }
+                    }
+                }
+            }
+        } label: {
+            Image(systemName: "square.stack.3d.up.fill")
+                .font(.system(size: 15, weight: .semibold))
+        }
+        .accessibilityLabel("Switch Library")
     }
 
     private var homeContent: some View {
@@ -148,7 +188,8 @@ struct HomeView: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.78)
 
-                Text("Here's what's new in your library.")
+                Text(library.selectedLibrary.map { "Here's what's new in \($0.name)." }
+                    ?? "Here's what's new in your library.")
                     .font(.system(size: 14, weight: .medium))
                     .foregroundStyle(.white.opacity(0.68))
 

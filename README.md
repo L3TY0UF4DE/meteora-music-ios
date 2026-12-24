@@ -12,6 +12,7 @@ Android and Linux versions live in their own repositories.
 - Sign in to any Jellyfin server (URL + username + password). The session is
   kept in the Apple Keychain.
 - Five tabs: **Home**, **Albums**, **Search**, **Artists** and **Songs**.
+- **Music library switcher:** a Layers button beside Settings in the Home toolbar opens the server's music libraries (Jellyfin views). The choice is remembered per account + server and scopes every collection and Search.
 - **Home** shows recently added albums and shortcuts into the library; the gear
   button opens Settings.
 - Album detail with large cover, Play / Shuffle, and track rows with audio
