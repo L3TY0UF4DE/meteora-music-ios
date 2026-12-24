@@ -61,24 +61,39 @@ METEORA_PASS=secret \
 ./Tools/run_simulator.sh
 ```
 
-## Run on your iPhone
+## Install on your iPhone (from source)
 
-1. Connect the iPhone, unlock it and tap **Trust This Computer**.
-2. Enable **Settings → Privacy & Security → Developer Mode**, restart, then
-   confirm after unlocking.
-3. Run `./Tools/run_device.sh` with the iPhone connected. Set
-   `METEORA_DEVICE_ID=<UDID>` to choose a device.
-4. If the first launch says the developer is not trusted, open
+**No IPA is published on GitHub.** This repository has no provisioning profile,
+signing certificate, device UDID or other device-specific artifact. Xcode signs
+the app locally with your own Apple ID.
+
+1. Clone this repository and open `MeteoraMusic.xcodeproj` in Xcode.
+2. Select the **MeteoraMusic** scheme. In **Signing & Capabilities**, choose your
+   Apple ID's Team (and change the bundle identifier if Xcode asks you to).
+3. Connect your iPhone, unlock it and tap **Trust This Computer**. Enable
+   **Settings → Privacy & Security → Developer Mode**, restart, then confirm
+   after unlocking.
+4. Select your iPhone as the run destination and press **Run**.
+
+From the command line, with your iPhone connected and unlocked:
+
+```bash
+DEVELOPMENT_TEAM=<your-team-id> ./Tools/run_device.sh
+```
+
+If auto-detection misses your connected iPhone, pass it explicitly:
+`METEORA_DEVICE_ID=<device-udid>`.
+
+5. If the first launch says the developer is not trusted, open
    **Settings → General → VPN & Device Management**, tap your Apple
-   Development entry and tap **Trust**.
+   Development entry and tap **Trust**. Then open Meteora Music.
+6. Enter your Jellyfin server address, username and password.
 
-The project is configured for the personal team `7K3SZYVUGU`. For a different
-Apple ID, change `DEVELOPMENT_TEAM` in `Tools/generate_project.py`, run
-`python3 Tools/generate_project.py`, then build again — or pick a team in
-Xcode's Signing & Capabilities editor.
-
-A free Apple ID provisioning profile expires after 7 days; re-run
-`./Tools/run_device.sh` to refresh it.
+The checked-in project uses the developer team that built it; changing
+`DEVELOPMENT_TEAM` in `Tools/generate_project.py` and re-running it (or choosing
+a team in Xcode) points it at your own team. A free (personal) Apple ID
+provisioning profile expires after 7 days — re-run the build to refresh it. A
+paid developer team gives a one-year profile.
 
 ## Testing without a server
 

@@ -29,13 +29,21 @@ DEVICE_ID="${METEORA_DEVICE_ID:-}"
 if [ -z "$DEVICE_ID" ]; then
   DEVICE_ID=$(xcrun devicectl list devices -j - 2>/dev/null | python3 -c '
 import json, sys
-for device in json.load(sys.stdin).get("result", {}).get("devices", []):
+devices = json.load(sys.stdin).get("result", {}).get("devices", [])
+physical = []
+for device in devices:
     props = device.get("properties", {})
     hardware = props.get("hardware", {})
     connection = props.get("connection", {})
-    if hardware.get("reality") == "physical" and connection.get("state") == "connected":
-        print(hardware.get("udid", ""))
-        break
+    if hardware.get("reality") == "physical":
+        physical.append(hardware.get("udid", ""))
+        if connection.get("state") == "connected":
+            print(hardware.get("udid", ""))
+            raise SystemExit
+# Some Xcode 27 builds report "disconnected" in the list JSON even while
+# devicectl can talk to the device; fall back to the paired physical iPhone.
+if physical:
+    print(physical[0])
 ' || true)
 fi
 
