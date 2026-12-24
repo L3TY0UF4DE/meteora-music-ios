@@ -1,0 +1,407 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A041EAEE7ECAC283A7A640AF /* AudioStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACFB1844BAEAAC5B30023105 /* AudioStats.swift */; };
+		A1C94F99932385D26C4AC6F6 /* ArtworkLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC11AD7C3B3341942DCB3B4F /* ArtworkLoader.swift */; };
+		A25A8CF1BB4B5B9871DFAE25 /* Shared.swift in Sources */ = {isa = PBXBuildFile; fileRef = A13D05C3338C2455279440BD /* Shared.swift */; };
+		A2713F26A67BCEA30E8C1F50 /* LibraryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEBD7C0D878B8F14C8C17849 /* LibraryStore.swift */; };
+		A29EAEFA3148E7C8695C0292 /* PlaybackClock.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB43559A333A9C63C66BB313 /* PlaybackClock.swift */; };
+		A3F8BE266B48A8819A32D56B /* AudioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA5445312588B02777A110EB /* AudioPlayer.swift */; };
+		A48C9D3294803081BDFE231F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A6A8422D92385AD0C6DF4E97 /* Assets.xcassets */; };
+		A4ACE8E59998034AB5986AD4 /* SongsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA502D4E622BCE81B9D52E01 /* SongsView.swift */; };
+		A4B3783B5769341D60E49CF5 /* MeteoraMusicApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A82CD743043AB438ECAB2180 /* MeteoraMusicApp.swift */; };
+		A528D398961856C6DE4A27BB /* ArtistsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE4AD4D45DF513A820B9C945 /* ArtistsView.swift */; };
+		A573E89F1EF35DED4332501A /* AlbumDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF6D3F88D6ACEC443D7D91E0 /* AlbumDetailView.swift */; };
+		A617B5A270E38CA494A9062E /* AppTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABDCA2824CB96EF1E8E0D114 /* AppTokens.swift */; };
+		A78BE6E12F5630B95DF25CCA /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9C4093B7E561D35D82E8472 /* HomeView.swift */; };
+		A8EF0AAD5735328C127BB002 /* SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAFBB293F3810D0E0B6AA2F5 /* SessionStore.swift */; };
+		AA34EB2F58903A50AF4841A7 /* JellyfinClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4B0152FAFA0B18D8A6A3C4C /* JellyfinClient.swift */; };
+		AA61FA23154C665E608E1FD3 /* PlaybackReporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA24AD8FB3CEA44F596F4258 /* PlaybackReporter.swift */; };
+		AAF9D71592948DDF76E0E771 /* AppNavigation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A222C1E18C08851E13B1468D /* AppNavigation.swift */; };
+		ACACA853351E8224315F2D7D /* AlbumsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFB00656B3C02B87AB7E1001 /* AlbumsView.swift */; };
+		ACC74740DC511FDEC08A0BB7 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A339D45A1FE4BB405E527BDC /* SettingsView.swift */; };
+		ACE90EBB27990D0D83A49B44 /* JellyfinModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEF8D0A024BA7C4A7CFFF8B4 /* JellyfinModels.swift */; };
+		AD434F3F193924F038347183 /* MiniPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4E6E1866B42CB4EA8C3CB6E /* MiniPlayer.swift */; };
+		AD81BAD2C011B1C1153A9F71 /* LyricsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3E5DDAE5FE0A65590406E25 /* LyricsService.swift */; };
+		AE493AC8BA7E2529018D10C0 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A51A352CD28349752890BB42 /* LoginView.swift */; };
+		AF0321479657734311C9B455 /* NowPlayingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A72C4B9A0F3D5C1385C5BF8A /* NowPlayingView.swift */; };
+		AF38564EA1F729BD55B1FB0D /* CredentialStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A91590F76C399097E32F1F57 /* CredentialStore.swift */; };
+		AF7FE3C6BE51A741DBA187CB /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0E32830A3265C7E1A7177CD /* SearchView.swift */; };
+		AFE182E206BE61A9BCD37FDB /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACDAB2674474CDAB98971B21 /* MainTabView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A0E32830A3265C7E1A7177CD /* SearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchView.swift; sourceTree = "<group>"; };
+		A13D05C3338C2455279440BD /* Shared.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared.swift; sourceTree = "<group>"; };
+		A222C1E18C08851E13B1468D /* AppNavigation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppNavigation.swift; sourceTree = "<group>"; };
+		A339D45A1FE4BB405E527BDC /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		A3E5DDAE5FE0A65590406E25 /* LyricsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LyricsService.swift; sourceTree = "<group>"; };
+		A4B0152FAFA0B18D8A6A3C4C /* JellyfinClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JellyfinClient.swift; sourceTree = "<group>"; };
+		A4E6E1866B42CB4EA8C3CB6E /* MiniPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniPlayer.swift; sourceTree = "<group>"; };
+		A4F7FDE378E055620C5268C7 /* MeteoraMusic.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MeteoraMusic.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A51A352CD28349752890BB42 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
+		A5ED09A91F3835AA93D75FF3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A6A8422D92385AD0C6DF4E97 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A72C4B9A0F3D5C1385C5BF8A /* NowPlayingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowPlayingView.swift; sourceTree = "<group>"; };
+		A82CD743043AB438ECAB2180 /* MeteoraMusicApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeteoraMusicApp.swift; sourceTree = "<group>"; };
+		A91590F76C399097E32F1F57 /* CredentialStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CredentialStore.swift; sourceTree = "<group>"; };
+		A9C4093B7E561D35D82E8472 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		AA24AD8FB3CEA44F596F4258 /* PlaybackReporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybackReporter.swift; sourceTree = "<group>"; };
+		AA502D4E622BCE81B9D52E01 /* SongsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongsView.swift; sourceTree = "<group>"; };
+		AA5445312588B02777A110EB /* AudioPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlayer.swift; sourceTree = "<group>"; };
+		AAFBB293F3810D0E0B6AA2F5 /* SessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionStore.swift; sourceTree = "<group>"; };
+		AB43559A333A9C63C66BB313 /* PlaybackClock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybackClock.swift; sourceTree = "<group>"; };
+		ABDCA2824CB96EF1E8E0D114 /* AppTokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTokens.swift; sourceTree = "<group>"; };
+		AC11AD7C3B3341942DCB3B4F /* ArtworkLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkLoader.swift; sourceTree = "<group>"; };
+		ACDAB2674474CDAB98971B21 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		ACFB1844BAEAAC5B30023105 /* AudioStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioStats.swift; sourceTree = "<group>"; };
+		AE4AD4D45DF513A820B9C945 /* ArtistsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtistsView.swift; sourceTree = "<group>"; };
+		AEBD7C0D878B8F14C8C17849 /* LibraryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryStore.swift; sourceTree = "<group>"; };
+		AEF8D0A024BA7C4A7CFFF8B4 /* JellyfinModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JellyfinModels.swift; sourceTree = "<group>"; };
+		AF6D3F88D6ACEC443D7D91E0 /* AlbumDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlbumDetailView.swift; sourceTree = "<group>"; };
+		AFB00656B3C02B87AB7E1001 /* AlbumsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlbumsView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A5DE7FD28423EA86F4AAC87C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A05D7B59BF7D15B13299C741 /* Products */ = {isa = PBXGroup; children = (
+				A4F7FDE378E055620C5268C7 /* MeteoraMusic.app */,
+			); name = Products; sourceTree = "<group>"; };
+		A206439AEE54E0CD264074DB /* Net */ = {
+			isa = PBXGroup;
+			children = (
+				A91590F76C399097E32F1F57,
+				A4B0152FAFA0B18D8A6A3C4C,
+				A3E5DDAE5FE0A65590406E25,
+				AAFBB293F3810D0E0B6AA2F5
+			);
+			path = Net;
+			sourceTree = "<group>";
+		};
+		A351D5D9A163988505D02197 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A6A8422D92385AD0C6DF4E97,
+				A5ED09A91F3835AA93D75FF3
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		A3EBB622E5BEB756373E5F1F /* ios */ = {
+			isa = PBXGroup;
+			children = (
+				ACE72746D60B1C31C5DCA121,
+				A351D5D9A163988505D02197
+			);
+			path = ios;
+			sourceTree = "<group>";
+		};
+		A5F139FA84CE20742E5AEF57 /* Player */ = {
+			isa = PBXGroup;
+			children = (
+				AA5445312588B02777A110EB,
+				AB43559A333A9C63C66BB313,
+				AA24AD8FB3CEA44F596F4258
+			);
+			path = Player;
+			sourceTree = "<group>";
+		};
+		A63CECB8DF5E655EF108FD20 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				A222C1E18C08851E13B1468D,
+				A82CD743043AB438ECAB2180
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		ACE72746D60B1C31C5DCA121 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				A63CECB8DF5E655EF108FD20,
+				ADCB7BB7060CEAFBC6A9C878,
+				A206439AEE54E0CD264074DB,
+				A5F139FA84CE20742E5AEF57,
+				AD4479D21E21E361BCD1EF20,
+				AD8C3FEBFB14064A09B8F222
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		AD4479D21E21E361BCD1EF20 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				ABDCA2824CB96EF1E8E0D114,
+				AC11AD7C3B3341942DCB3B4F,
+				AEBD7C0D878B8F14C8C17849
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		AD55303C37EB42B3376650C6 = {isa = PBXGroup; children = (
+				A3EBB622E5BEB756373E5F1F /* ios */,
+				A05D7B59BF7D15B13299C741 /* Products */,
+			); sourceTree = "<group>"; };
+		AD8C3FEBFB14064A09B8F222 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				AF6D3F88D6ACEC443D7D91E0,
+				AFB00656B3C02B87AB7E1001,
+				AE4AD4D45DF513A820B9C945,
+				A9C4093B7E561D35D82E8472,
+				A51A352CD28349752890BB42,
+				ACDAB2674474CDAB98971B21,
+				A4E6E1866B42CB4EA8C3CB6E,
+				A72C4B9A0F3D5C1385C5BF8A,
+				A0E32830A3265C7E1A7177CD,
+				A339D45A1FE4BB405E527BDC,
+				A13D05C3338C2455279440BD,
+				AA502D4E622BCE81B9D52E01
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		ADCB7BB7060CEAFBC6A9C878 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				ACFB1844BAEAAC5B30023105,
+				AEF8D0A024BA7C4A7CFFF8B4
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A3A1D09AE0ECE7AC8BE17C9F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AAF9D71592948DDF76E0E771 /* in Sources */,
+				A4B3783B5769341D60E49CF5 /* in Sources */,
+				A041EAEE7ECAC283A7A640AF /* in Sources */,
+				ACE90EBB27990D0D83A49B44 /* in Sources */,
+				AF38564EA1F729BD55B1FB0D /* in Sources */,
+				AA34EB2F58903A50AF4841A7 /* in Sources */,
+				AD81BAD2C011B1C1153A9F71 /* in Sources */,
+				A8EF0AAD5735328C127BB002 /* in Sources */,
+				A3F8BE266B48A8819A32D56B /* in Sources */,
+				A29EAEFA3148E7C8695C0292 /* in Sources */,
+				AA61FA23154C665E608E1FD3 /* in Sources */,
+				A617B5A270E38CA494A9062E /* in Sources */,
+				A1C94F99932385D26C4AC6F6 /* in Sources */,
+				A2713F26A67BCEA30E8C1F50 /* in Sources */,
+				A573E89F1EF35DED4332501A /* in Sources */,
+				ACACA853351E8224315F2D7D /* in Sources */,
+				A528D398961856C6DE4A27BB /* in Sources */,
+				A78BE6E12F5630B95DF25CCA /* in Sources */,
+				AE493AC8BA7E2529018D10C0 /* in Sources */,
+				AFE182E206BE61A9BCD37FDB /* in Sources */,
+				AD434F3F193924F038347183 /* in Sources */,
+				AF0321479657734311C9B455 /* in Sources */,
+				AF7FE3C6BE51A741DBA187CB /* in Sources */,
+				ACC74740DC511FDEC08A0BB7 /* in Sources */,
+				A25A8CF1BB4B5B9871DFAE25 /* in Sources */,
+				A4ACE8E59998034AB5986AD4 /* in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AC367D962AF1828717DB202D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A48C9D3294803081BDFE231F /* in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXNativeTarget section */
+		A3F2550A32168258C120401F /* MeteoraMusic */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA4B2D29E2BBA3FA960DAA58;
+			buildPhases = (
+				A3A1D09AE0ECE7AC8BE17C9F /* Sources */,
+				A5DE7FD28423EA86F4AAC87C /* Frameworks */,
+				AC367D962AF1828717DB202D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MeteoraMusic;
+			productName = MeteoraMusic;
+			productReference = A4F7FDE378E055620C5268C7 /* MeteoraMusic.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A46F86FAA6BBF9AC94A7E459 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					A3F2550A32168258C120401F = { CreatedOnToolsVersion = 27.0; };
+				};
+			};
+			buildConfigurationList = A887D4B5F61EA6AAAF609F3A;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = AD55303C37EB42B3376650C6;
+			productRefGroup = A05D7B59BF7D15B13299C741;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A3F2550A32168258C120401F /* MeteoraMusic */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin XCBuildConfiguration section */
+		ABCB7915913CB7907D502329 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = ("DEBUG=1", "$(inherited)");
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		AFE0102BF4BF9832E18A1631 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		AD8E4A4CF2CBFE80869A8EA9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7K3SZYVUGU;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ios/Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.thomaswiebe.jellytune;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		AE3B0E72D86DB20E2E844C59 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7K3SZYVUGU;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ios/Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.thomaswiebe.jellytune;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A887D4B5F61EA6AAAF609F3A /* Build configuration list for PBXProject "MeteoraMusic" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ABCB7915913CB7907D502329 /* Debug */,
+				AFE0102BF4BF9832E18A1631 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA4B2D29E2BBA3FA960DAA58 /* Build configuration list for PBXNativeTarget "MeteoraMusic" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AD8E4A4CF2CBFE80869A8EA9 /* Debug */,
+				AE3B0E72D86DB20E2E844C59 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+	};
+	rootObject = A46F86FAA6BBF9AC94A7E459 /* Project object */;
+}
