@@ -35,8 +35,8 @@ Android and Linux versions live in their own repositories.
 
 ## Requirements
 
-- Xcode 16 or newer (built and tested against Xcode 27.3)
-- iOS 17.0+ (on iOS 26 the system renders navigation, tab bar and materials in Liquid Glass; iOS 17–25 use the standard system appearance)
+- Xcode 26 or newer (built and tested against Xcode 27.3)
+- iOS 26.0+ (Liquid Glass design)
 - A Jellyfin server (10.x; 10.10+ for the lyrics endpoint)
 
 ## Run in Simulator
