@@ -25,7 +25,7 @@ Android and Linux versions live in their own repositories.
 - Full-width mini player with artwork, progress and a whole-bar tap target.
 - **Queue controls:** long-press any album or song (or use the ⋯ menu on an album page) for **Play Next** (the whole album for album cards), **Play After Current Album**, and **Add to Queue**.
 - **Queue visibility & feedback:** a top-right **Queue** button in Now Playing opens a sheet with the current track and **Up Next**; tap an upcoming row to jump there. Successful queue actions show a brief top toast (“Added to queue”, “Added N tracks to queue”, “Playing next”, etc.) with a success haptic.
-- **Launch experience:** a short logo bloom with a soft orbit ring and a synthesized chime (`ios/Resources/meteora-startup.wav`, reproducible with `python3 Tools/make_startup_sound.py`). Reduced Motion gets a simple fade instead of the animation.
+- **Launch experience:** the system launch screen uses the same deep purple as the splash, then a short logo bloom with a soft orbit ring and a synthesized chime (`ios/Resources/meteora-startup.wav`, reproducible with `python3 Tools/make_startup_sound.py`). Reduced Motion gets a simple fade instead of the animation.
 - Background audio, lock-screen and Control Center controls via MediaPlayer.
 - **Jellyfin dashboard reporting:** starts, 8-second progress heartbeats,
   pause/resume, seeks, track changes and stops go to `/Sessions/Playing`, so the
