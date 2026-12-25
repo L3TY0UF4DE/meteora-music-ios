@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
 """Synthesize the short Meteora Music startup chime (no external dependencies).
 
-A soft rising air whoosh, a warm D-major pad and four sparkling bell notes:
-life/signal -> lift -> resolution. Mono-compatible stereo, 44.1 kHz, 16-bit.
+A warm D-major pad and four sparkling bell notes over a soft low thump:
+lift -> resolution. Mono-compatible stereo, 44.1 kHz, 16-bit.
 Run from the repository root:  python3 Tools/make_startup_sound.py
 """
 
 from __future__ import annotations
 
 import math
-import random
 import struct
 import wave
 from pathlib import Path
@@ -19,7 +18,6 @@ DURATION = 1.62
 N = int(RATE * DURATION)
 LEFT = [0.0] * N
 RIGHT = [0.0] * N
-rng = random.Random(11)
 
 NOTE = {
     "D3": 146.83, "A3": 220.0, "D4": 293.66, "A4": 440.0,
@@ -66,25 +64,6 @@ def add_pad(start: float, freq: float, amp: float, pan: float, length: float) ->
         RIGHT[start_i + i] += v * gr
 
 
-def add_whoosh() -> None:
-    """Band-limited airy rise, stereo-decorrelated, like a soft pass-by."""
-    low_l = low_r = 0.0
-    for i in range(N):
-        t = i / RATE
-        env = (min(t / 0.34, 1.0) ** 2.0) * math.exp(-max(0.0, t - 0.34) * 3.0)
-        if t > 0.9:
-            env *= max(0.0, 1.0 - (t - 0.9) / 0.5)
-        nl = rng.uniform(-1.0, 1.0)
-        nr = rng.uniform(-1.0, 1.0)
-        # one-pole low-pass subtraction -> soft high-band air
-        low_l = 0.10 * nl + 0.90 * low_l
-        low_r = 0.10 * nr + 0.90 * low_r
-        hl = nl - low_l
-        hr = nr - low_r
-        LEFT[i] += 0.068 * env * hl
-        RIGHT[i] += 0.068 * env * hr
-
-
 def add_launch_thump() -> None:
     """A soft low D that makes the chime feel grounded rather than shrill."""
     for i in range(int(0.95 * RATE)):
@@ -104,7 +83,6 @@ def add_sparkles() -> None:
 
 
 def main() -> None:
-    add_whoosh()
     add_launch_thump()
     # Warm, airy pad bed (D major, no busyness).
     for f, a, p in [(NOTE["D3"], 0.042, 0.0), (NOTE["A3"], 0.028, 0.30), (NOTE["D4"], 0.035, -0.30), (NOTE["F#5"], 0.016, 0.10)]:
