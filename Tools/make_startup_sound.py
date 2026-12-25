@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Synthesize the short Meteora Music startup chime (no external dependencies).
+"""Synthesize the Meteora Music iPhone startup chime (no external dependencies).
 
-A warm D-major pad and four sparkling bell notes over a soft low thump:
-lift -> resolution. Mono-compatible stereo, 44.1 kHz, 16-bit.
-Run from the repository root:  python3 Tools/make_startup_sound.py
+A warm D-major pad, four sparkling bell notes over a soft low thump, and a
+longer afterglow for the orbit splash: lift -> resolution -> settle.
+Stereo, 44.1 kHz, 16-bit. Run from the repository root:
+    python3 Tools/make_startup_sound.py
 """
 
 from __future__ import annotations
@@ -14,7 +15,7 @@ import wave
 from pathlib import Path
 
 RATE = 44100
-DURATION = 1.62
+DURATION = 2.62
 N = int(RATE * DURATION)
 LEFT = [0.0] * N
 RIGHT = [0.0] * N
@@ -78,34 +79,38 @@ def add_launch_thump() -> None:
 
 def add_sparkles() -> None:
     # Tiny high bells that arrive after the main four-note lift.
-    for t, f, a, p in [(0.78, NOTE["E6"], 0.030, -0.4), (0.93, NOTE["A6"], 0.018, 0.45), (1.06, NOTE["D6"], 0.021, 0.1)]:
-        add_bell(t, f, a, p, decay=8.5, length=0.55)
+    for t, f, a, p in [
+        (0.78, NOTE["E6"], 0.030, -0.4), (0.93, NOTE["A6"], 0.018, 0.45), (1.06, NOTE["D6"], 0.021, 0.1),
+        (1.24, NOTE["E6"], 0.020, 0.25), (1.43, NOTE["A6"], 0.015, -0.3), (1.62, NOTE["D6"], 0.012, 0.2)
+    ]:
+        add_bell(t, f, a, p, decay=6.8, length=0.9)
 
 
 def main() -> None:
     add_launch_thump()
     # Warm, airy pad bed (D major, no busyness).
     for f, a, p in [(NOTE["D3"], 0.042, 0.0), (NOTE["A3"], 0.028, 0.30), (NOTE["D4"], 0.035, -0.30), (NOTE["F#5"], 0.016, 0.10)]:
-        add_pad(0.05, f, a, p, 1.55)
+        add_pad(0.05, f, a, p, 2.55)
 
-    # Four bells climb D4 -> A4 -> D5 -> A5, then bloom into F#5.
-    add_bell(0.12, NOTE["D4"], 0.18, -0.32, decay=4.0, length=1.35)
-    add_bell(0.25, NOTE["A4"], 0.17, 0.28, decay=4.0, length=1.25)
-    add_bell(0.385, NOTE["D5"], 0.17, -0.16, decay=4.1, length=1.15)
-    add_bell(0.535, NOTE["A5"], 0.15, 0.22, decay=4.2, length=1.02)
-    add_bell(0.665, NOTE["F#5"], 0.12, -0.05, decay=4.3, length=0.92)
+    # Four bells climb D4 -> A4 -> D5 -> A5, then bloom into F#5. The
+    # envelopes are a touch longer so the chord rings through the orbit.
+    add_bell(0.12, NOTE["D4"], 0.18, -0.32, decay=3.2, length=2.25)
+    add_bell(0.25, NOTE["A4"], 0.17, 0.28, decay=3.2, length=2.20)
+    add_bell(0.385, NOTE["D5"], 0.17, -0.16, decay=3.3, length=2.15)
+    add_bell(0.535, NOTE["A5"], 0.15, 0.22, decay=3.4, length=2.10)
+    add_bell(0.665, NOTE["F#5"], 0.12, -0.05, decay=3.5, length=2.05)
     add_sparkles()
 
     # Gentle stereo echo (short, quiet) adds room without a long tail.
     for ch in (LEFT, RIGHT):
-        for delay_ms, gain in ((112, 0.17), (223, 0.09)):
+        for delay_ms, gain in ((112, 0.17), (223, 0.09), (358, 0.05)):
             d = int(delay_ms * RATE / 1000.0)
             for i in range(N - 1, d - 1, -1):
                 ch[i] += ch[i - d] * gain
 
     # Global fade-in/out and peak normalization.
     fade_in = int(0.012 * RATE)
-    fade_out = int(0.20 * RATE)
+    fade_out = int(0.35 * RATE)
     for i in range(N):
         if i < fade_in:
             g = i / fade_in

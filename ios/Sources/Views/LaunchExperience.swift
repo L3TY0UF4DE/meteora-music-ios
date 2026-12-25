@@ -16,7 +16,8 @@ final class LaunchExperience: ObservableObject {
         hasStarted = true
         playStartupSound()
         Task { @MainActor [weak self] in
-            try? await Task.sleep(nanoseconds: 1_620_000_000)
+            // Long enough for the orbit dot to complete one full turn.
+            try? await Task.sleep(nanoseconds: 3_620_000_000)
             guard let self, self.isPresented else { return }
             withAnimation(.easeInOut(duration: 0.30)) {
                 self.isPresented = false
@@ -41,7 +42,7 @@ final class LaunchExperience: ObservableObject {
 }
 
 /// Short, modern logo reveal. Deep-purple backdrop, a softly breathing aura,
-/// a small orbit ring and the Meteora logo rising out of blur.
+/// a single orbiting dot and the Meteora logo rising out of blur.
 struct LaunchSplashView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var revealed = false
@@ -70,20 +71,17 @@ struct LaunchSplashView: View {
                 .scaleEffect(breathe ? 1.10 : 0.92)
                 .opacity(revealed ? 1 : 0)
 
-            // A single thin orbit with a tiny traveling highlight — the
-            // "meteor" cue, kept quiet and geometric rather than flashy.
-            Circle()
-                .trim(from: 0.08, to: 0.72)
-                .stroke(
-                    AngularGradient(
-                        colors: [.clear, Theme.cyan.opacity(0.55), Theme.accentBright.opacity(0.75), .clear],
-                        center: .center
-                    ),
-                    style: StrokeStyle(lineWidth: 1.2, lineCap: .round)
-                )
-                .frame(width: 272, height: 272)
-                .rotationEffect(.degrees(orbit ? 360 : 0))
-                .opacity(revealed ? 1 : 0)
+            // Invisible orbit path: only the bright travelling satellite is drawn.
+            ZStack {
+                Circle()
+                    .fill(Color.white)
+                    .frame(width: 7, height: 7)
+                    .shadow(color: Theme.accentBright.opacity(0.85), radius: 7)
+                    .offset(y: -136)
+            }
+            .frame(width: 272, height: 272)
+            .rotationEffect(.degrees(orbit ? 360 : 0))
+            .opacity(revealed ? 1 : 0)
 
             VStack(spacing: 18) {
                 Image("MeteoraMusicLogo")
@@ -119,7 +117,8 @@ struct LaunchSplashView: View {
                 withAnimation(.easeInOut(duration: 1.25).repeatForever(autoreverses: true)) {
                     breathe = true
                 }
-                withAnimation(.linear(duration: 5.0).repeatForever(autoreverses: false)) {
+                // One full revolution over the splash hold.
+                withAnimation(.linear(duration: 3.62).repeatForever(autoreverses: false)) {
                     orbit = true
                 }
             }
