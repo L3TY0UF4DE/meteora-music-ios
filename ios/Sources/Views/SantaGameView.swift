@@ -108,22 +108,36 @@ private final class SantaGameModel: ObservableObject {
     private var leftHeld = false
     private var rightHeld = false
     private var jumpBufferedUntil: TimeInterval = -1
+    private var leftBoostUntil: TimeInterval = -1
+    private var rightBoostUntil: TimeInterval = -1
 
     func restart() {
         leftHeld = false
         rightHeld = false
         jumpBufferedUntil = -1
+        leftBoostUntil = -1
+        rightBoostUntil = -1
         snapshot = SantaGameSnapshot()
     }
 
-    func setLeft(_ held: Bool) { leftHeld = held }
-    func setRight(_ held: Bool) { rightHeld = held }
+    func setLeft(_ held: Bool) {
+        if held && !leftHeld { leftBoostUntil = snapshot.time + 0.18 }
+        leftHeld = held
+    }
+
+    func setRight(_ held: Bool) {
+        if held && !rightHeld { rightBoostUntil = snapshot.time + 0.18 }
+        rightHeld = held
+    }
+
     func pressJump() { jumpBufferedUntil = snapshot.time + 0.14 }
 
     func clearInputs() {
         leftHeld = false
         rightHeld = false
         jumpBufferedUntil = -1
+        leftBoostUntil = -1
+        rightBoostUntil = -1
     }
 
     func tick() {
@@ -137,7 +151,9 @@ private final class SantaGameModel: ObservableObject {
             return
         }
 
-        let direction: CGFloat = (rightHeld ? 1 : 0) - (leftHeld ? 1 : 0)
+        let leftActive = leftHeld || s.time < leftBoostUntil
+        let rightActive = rightHeld || s.time < rightBoostUntil
+        let direction: CGFloat = (rightActive ? 1 : 0) - (leftActive ? 1 : 0)
         if direction != 0 { s.facingRight = direction > 0 }
 
         let targetSpeed = direction * 285
@@ -393,7 +409,13 @@ struct SantaGameView: View {
     }
 
     private var controls: some View {
-        HStack(spacing: 8) {
+        VStack(spacing: 6) {
+            Text("Hold ← → to run")
+                .font(.system(size: 10.5, weight: .medium))
+                .foregroundStyle(.white.opacity(0.40))
+                .accessibilityHidden(true)
+
+            HStack(spacing: 8) {
             SantaGameHoldButton(
                 label: "",
                 symbol: "arrow.left",
@@ -429,9 +451,10 @@ struct SantaGameView: View {
             .controlSize(.small)
             .tint(.white.opacity(0.85))
             .accessibilityHint("Start the run over")
+            }
         }
         .padding(.horizontal, 14)
-        .padding(.vertical, 10)
+        .padding(.vertical, 8)
         .background(Color.black.opacity(0.24))
     }
 
@@ -743,18 +766,18 @@ private struct SantaGameHoldButton: View {
                 .strokeBorder(.white.opacity(isHeld ? 0.28 : 0.13), lineWidth: 0.8)
         }
         .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-        .gesture(
-            DragGesture(minimumDistance: 0)
-                .onChanged { _ in
+        .overlay {
+            SantaHoldGestureOverlay { pressed in
+                if pressed {
                     if !isHeld {
                         isHeld = true
                         press()
                     }
-                }
-                .onEnded { _ in
+                } else {
                     endHold()
                 }
-        )
+            }
+        }
         .onDisappear { endHold() }
         .accessibilityLabel(help)
         .accessibilityAddTraits(.isButton)
@@ -764,5 +787,60 @@ private struct SantaGameHoldButton: View {
         guard isHeld else { return }
         isHeld = false
         release()
+    }
+}
+
+/// A UIKit press recogniser is more reliable than SwiftUI drag state for a
+/// hold button that is repainted by the 60 Hz game loop. `.began` fires as
+/// soon as the finger lands and `.ended`/`.cancelled` always releases it.
+private struct SantaHoldGestureOverlay: UIViewRepresentable {
+    let onPressChange: (Bool) -> Void
+
+    func makeCoordinator() -> Coordinator {
+        Coordinator(onPressChange: onPressChange)
+    }
+
+    func makeUIView(context: Context) -> UIView {
+        let view = UIView()
+        view.backgroundColor = .clear
+        view.isUserInteractionEnabled = true
+        let recognizer = UILongPressGestureRecognizer(
+            target: context.coordinator,
+            action: #selector(Coordinator.handle(_:))
+        )
+        recognizer.minimumPressDuration = 0
+        recognizer.allowableMovement = 70
+        recognizer.numberOfTouchesRequired = 1
+        recognizer.cancelsTouchesInView = false
+        view.addGestureRecognizer(recognizer)
+        return view
+    }
+
+    func updateUIView(_ uiView: UIView, context: Context) {
+        context.coordinator.onPressChange = onPressChange
+    }
+
+    final class Coordinator: NSObject {
+        var onPressChange: (Bool) -> Void
+        private var isPressing = false
+
+        init(onPressChange: @escaping (Bool) -> Void) {
+            self.onPressChange = onPressChange
+        }
+
+        @objc func handle(_ gesture: UILongPressGestureRecognizer) {
+            switch gesture.state {
+            case .began:
+                isPressing = true
+                onPressChange(true)
+            case .ended, .cancelled, .failed:
+                if isPressing {
+                    isPressing = false
+                    onPressChange(false)
+                }
+            default:
+                break
+            }
+        }
     }
 }

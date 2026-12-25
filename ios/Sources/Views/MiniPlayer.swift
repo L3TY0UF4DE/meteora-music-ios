@@ -106,7 +106,8 @@ struct MiniPlayer: View {
             )
         }
         .shadow(color: .black.opacity(0.42), radius: 16, y: 8)
-        .simultaneousGesture(
+        .contentShape(Rectangle())
+        .highPriorityGesture(
             DragGesture(minimumDistance: 24)
                 .onEnded { value in
                     let dx = value.translation.width
