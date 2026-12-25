@@ -109,3 +109,17 @@ struct TabScaffold<Content: View>: View {
         }
     }
 }
+
+/// The same Settings button that Home has always had, reused by the other
+/// library tabs and their detail pages.
+struct SettingsToolbarLink: View {
+    var body: some View {
+        NavigationLink {
+            SettingsView()
+        } label: {
+            Image(systemName: "gearshape.fill")
+                .font(.system(size: 15, weight: .semibold))
+        }
+        .accessibilityLabel("Settings")
+    }
+}

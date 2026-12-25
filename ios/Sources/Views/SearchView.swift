@@ -35,6 +35,11 @@ struct SearchView: View {
         }
         .background(AppBackground())
         .navigationTitle("Search")
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                SettingsToolbarLink()
+            }
+        }
         .searchable(
             text: $query,
             placement: .navigationBarDrawer(displayMode: .always),

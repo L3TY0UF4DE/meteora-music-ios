@@ -30,6 +30,7 @@ enum Theme {
 enum SettingsKeys {
     static let showAudioDetails = "meteora.showAudioDetails"
     static let autoOpenNowPlaying = "meteora.autoOpenNowPlaying"
+    static let skipLaunchSplash = "meteora.skipLaunchSplash"
 
     static var shouldAutoOpenNowPlaying: Bool {
         if let value = UserDefaults.standard.object(forKey: autoOpenNowPlaying) as? Bool {

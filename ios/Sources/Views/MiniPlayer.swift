@@ -106,6 +106,20 @@ struct MiniPlayer: View {
             )
         }
         .shadow(color: .black.opacity(0.42), radius: 16, y: 8)
+        .simultaneousGesture(
+            DragGesture(minimumDistance: 24)
+                .onEnded { value in
+                    let dx = value.translation.width
+                    let dy = value.translation.height
+                    guard abs(dx) >= 40, abs(dx) > abs(dy) * 1.2 else { return }
+                    if dx > 0 {
+                        player.next()
+                    } else {
+                        player.previous()
+                    }
+                }
+        )
+        .accessibilityHint("Tap to open Now Playing. Swipe right for the next track or left for the previous track.")
     }
 }
 

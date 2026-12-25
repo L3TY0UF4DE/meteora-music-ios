@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 @main
 struct MeteoraMusicApp: App {
@@ -8,7 +9,9 @@ struct MeteoraMusicApp: App {
     @StateObject private var launchExperience = LaunchExperience()
     @StateObject private var toasts = ToastCenter()
     @StateObject private var snow = SnowState()
+    @StateObject private var updater = IOSUpdateController()
     @AppStorage("hasSeenHolidayMessage2026") private var hasSeenHolidayMessage = false
+    @AppStorage(SettingsKeys.skipLaunchSplash) private var skipLaunchSplash = false
     @State private var showHolidayMessage = false
 
     var body: some Scene {
@@ -23,7 +26,7 @@ struct MeteoraMusicApp: App {
                         .transition(.opacity)
                         .zIndex(15)
                 }
-                if launchExperience.isPresented {
+                if launchExperience.isPresented && !skipLaunchSplash {
                     LaunchSplashView()
                         .transition(.opacity)
                         .zIndex(20)
@@ -34,9 +37,17 @@ struct MeteoraMusicApp: App {
                         withAnimation(.easeInOut(duration: 0.25)) {
                             showHolidayMessage = false
                         }
+                        scheduleWhatsNewAfterLaunch()
                     }
                     .transition(.opacity)
                     .zIndex(30)
+                }
+                if let whatsNew = updater.whatsNew {
+                    WhatsNewView(info: whatsNew) {
+                        updater.dismissWhatsNew()
+                    }
+                    .transition(.opacity)
+                    .zIndex(35)
                 }
             }
             .environmentObject(sessionStore)
@@ -45,11 +56,41 @@ struct MeteoraMusicApp: App {
             .environmentObject(navigation)
             .environmentObject(toasts)
             .environmentObject(snow)
+            .environmentObject(updater)
             .tint(Theme.accent)
             .preferredColorScheme(.dark)
             .onAppear { launchExperience.start() }
             .onChange(of: launchExperience.isPresented) { _, isPresented in
-                if !isPresented { presentHolidayGreetingIfNeeded() }
+                if !isPresented {
+                    presentHolidayGreetingIfNeeded()
+                    updater.checkForUpdatesAutomatically()
+                    scheduleWhatsNewAfterLaunch()
+                }
+            }
+            .alert(item: $updater.alert) { prompt in
+                switch prompt.kind {
+                case .available(let info):
+                    return Alert(
+                        title: Text("Update Available"),
+                        message: Text("Meteora Music \(info.version) is available — you're on \(updater.currentVersion).\n\nThis is an unsigned IPA. Open its GitHub release to download and re-sign it."),
+                        primaryButton: .default(Text("View Release")) {
+                            if let url = info.releaseURL {
+                                UIApplication.shared.open(url)
+                            }
+                        },
+                        secondaryButton: .cancel(Text("Later")) {
+                            updater.deferUpdate(info)
+                        }
+                    )
+                case .message(let title, let body):
+                    return Alert(
+                        title: Text(title),
+                        message: Text(body),
+                        dismissButton: .default(Text("OK")) {
+                            updater.dismissAlert()
+                        }
+                    )
+                }
             }
         }
     }
@@ -63,6 +104,16 @@ struct MeteoraMusicApp: App {
             withAnimation(.easeInOut(duration: 0.35)) {
                 showHolidayMessage = true
             }
+        }
+    }
+
+    private func scheduleWhatsNewAfterLaunch() {
+        Task { @MainActor in
+            // Let the splash fade, and never stack this on top of the
+            // Christmas note — its dismiss closure schedules this again.
+            try? await Task.sleep(nanoseconds: 900_000_000)
+            guard !showHolidayMessage else { return }
+            updater.presentWhatsNewIfNeededAfterLaunch()
         }
     }
 }

@@ -4,6 +4,9 @@ struct AlbumsView: View {
     let client: JellyfinClient
 
     @EnvironmentObject private var library: LibraryStore
+    @EnvironmentObject private var player: AudioPlayer
+    @EnvironmentObject private var navigation: AppNavigation
+    @State private var isShuffling = false
 
     var body: some View {
         Group {
@@ -36,7 +39,41 @@ struct AlbumsView: View {
         }
         .background(AppBackground())
         .navigationTitle("Albums")
+        .toolbar {
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                Button {
+                    shuffleAll()
+                } label: {
+                    if isShuffling {
+                        ProgressView().controlSize(.small)
+                    } else {
+                        Image(systemName: "shuffle")
+                            .font(.system(size: 15, weight: .semibold))
+                    }
+                }
+                .disabled(library.albums.isEmpty || isShuffling)
+                .accessibilityLabel("Shuffle all songs")
+
+                SettingsToolbarLink()
+            }
+        }
         .task { await library.loadAlbums() }
+    }
+
+    private func shuffleAll() {
+        guard !isShuffling else { return }
+        isShuffling = true
+        Task { @MainActor in
+            if library.songs.isEmpty {
+                await library.loadSongs()
+            }
+            defer { isShuffling = false }
+            let shuffled = library.songs.shuffled()
+            guard !shuffled.isEmpty else { return }
+            if player.playFromUser(shuffled, startingAt: 0) {
+                navigation.showNowPlaying = true
+            }
+        }
     }
 
     private var albumGrid: some View {

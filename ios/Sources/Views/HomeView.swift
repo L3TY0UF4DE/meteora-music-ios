@@ -8,6 +8,9 @@ struct HomeView: View {
     @EnvironmentObject private var navigation: AppNavigation
     @EnvironmentObject private var snow: SnowState
 
+    @State private var showSantaGame = false
+    @State private var lastSnowLongPressAt = Date.distantPast
+
     private var serverName: String {
         sessionStore.session?.displayServerName ?? "your server"
     }
@@ -69,6 +72,7 @@ struct HomeView: View {
                 .accessibilityLabel("Settings")
 
                 Button {
+                    guard Date().timeIntervalSince(lastSnowLongPressAt) > 0.4 else { return }
                     withAnimation(.easeInOut(duration: 0.35)) {
                         snow.toggle()
                     }
@@ -79,9 +83,20 @@ struct HomeView: View {
                 }
                 .accessibilityLabel(snow.isEnabled ? "Turn off snow" : "Let it snow")
                 .accessibilityValue(snow.isEnabled ? "On" : "Off")
+                .accessibilityHint("Hold for a Christmas surprise")
+                .simultaneousGesture(
+                    LongPressGesture(minimumDuration: 0.55)
+                        .onEnded { _ in
+                            lastSnowLongPressAt = Date()
+                            showSantaGame = true
+                        }
+                )
             }
         }
         .task { await library.loadRecentAlbums() }
+        .fullScreenCover(isPresented: $showSantaGame) {
+            SantaGameView()
+        }
     }
 
     /// Sits immediately to the left of Settings in the Home toolbar. Each

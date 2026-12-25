@@ -58,6 +58,9 @@ struct AlbumDetailView: View {
                 }
                 .accessibilityLabel("Album options")
             }
+            ToolbarItem(placement: .topBarTrailing) {
+                SettingsToolbarLink()
+            }
         }
         .task { await load() }
     }

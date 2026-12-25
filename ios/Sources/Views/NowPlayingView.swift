@@ -19,6 +19,8 @@ struct NowPlayingView: View {
     @State private var showQueue = false
     @State private var lyricsState: LyricsViewState = .idle
     @State private var lyricsTrackID: String?
+    @State private var showSantaGame = false
+    @State private var lastSnowLongPressAt = Date.distantPast
 
     private var track: MediaItem? { player.currentItem }
     private var stats: AudioStats { track?.stats ?? AudioStats() }
@@ -75,6 +77,9 @@ struct NowPlayingView: View {
         }
         .sheet(isPresented: $showQueue) {
             QueueSheetView()
+        }
+        .fullScreenCover(isPresented: $showSantaGame) {
+            SantaGameView()
         }
     }
 
@@ -271,8 +276,10 @@ struct NowPlayingView: View {
     }
 
     private var transport: some View {
-        HStack(spacing: 16) {
+        VStack(spacing: 10) {
+            HStack(spacing: 16) {
             Button {
+                guard Date().timeIntervalSince(lastSnowLongPressAt) > 0.4 else { return }
                 withAnimation(.easeInOut(duration: 0.35)) {
                     snow.toggle()
                 }
@@ -298,6 +305,14 @@ struct NowPlayingView: View {
             .buttonStyle(.plain)
             .accessibilityLabel(snow.isEnabled ? "Turn off snow" : "Let it snow")
             .accessibilityValue(snow.isEnabled ? "On" : "Off")
+            .accessibilityHint("Hold for a Christmas surprise")
+            .simultaneousGesture(
+                LongPressGesture(minimumDuration: 0.55)
+                    .onEnded { _ in
+                        lastSnowLongPressAt = Date()
+                        showSantaGame = true
+                    }
+            )
 
             Button {
                 player.previous()
@@ -371,9 +386,29 @@ struct NowPlayingView: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel(showLyrics ? "Hide lyrics" : "Show lyrics")
+            }
+            .foregroundStyle(.white)
+            .padding(.top, 2)
+
+            volumeControl
         }
-        .foregroundStyle(.white)
-        .padding(.top, 2)
+    }
+
+    private var volumeControl: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "speaker.fill")
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(.white.opacity(0.42))
+            Slider(value: $player.volume, in: 0...1)
+                .tint(Theme.accentBright)
+                .accessibilityLabel("Volume")
+            Image(systemName: "speaker.wave.3.fill")
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(.white.opacity(0.58))
+        }
+        .padding(.horizontal, 12)
+        .frame(height: 36)
+        .background(.white.opacity(0.065), in: Capsule())
     }
 
     private var errorPanel: some View {

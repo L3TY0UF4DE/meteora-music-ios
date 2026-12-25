@@ -5,9 +5,11 @@ struct SettingsView: View {
     @EnvironmentObject private var player: AudioPlayer
     @EnvironmentObject private var navigation: AppNavigation
     @EnvironmentObject private var library: LibraryStore
+    @EnvironmentObject private var updater: IOSUpdateController
 
     @AppStorage(SettingsKeys.showAudioDetails) private var showAudioDetails = true
     @AppStorage(SettingsKeys.autoOpenNowPlaying) private var autoOpenNowPlaying = true
+    @AppStorage(SettingsKeys.skipLaunchSplash) private var skipLaunchSplash = false
 
     @State private var showSignOutConfirmation = false
     @State private var isRefreshing = false
@@ -40,6 +42,20 @@ struct SettingsView: View {
                             title: "Open player on play",
                             subtitle: "Jump to Now Playing when a track starts",
                             tint: Theme.accentBright
+                        )
+                    }
+                    .tint(Theme.accent)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 11)
+
+                    rowDivider
+
+                    Toggle(isOn: $skipLaunchSplash) {
+                        rowLabel(
+                            icon: "forward.end.fill",
+                            title: "Skip splash screen",
+                            subtitle: "Go straight into the app on the next launch",
+                            tint: Theme.cyan
                         )
                     }
                     .tint(Theme.accent)
@@ -152,6 +168,57 @@ struct SettingsView: View {
                         value: appVersion,
                         tint: Theme.accentBright
                     )
+                }
+
+                section("Updates") {
+                    Button {
+                        updater.showWhatsNew()
+                    } label: {
+                        HStack(spacing: 12) {
+                            iconTile("sparkles", tint: Theme.accentBright)
+                            rowLabel(
+                                title: "What’s New",
+                                subtitle: "See what changed in the latest release"
+                            )
+                            Spacer(minLength: 8)
+                            Image(systemName: "chevron.right")
+                                .font(.system(size: 11, weight: .semibold))
+                                .foregroundStyle(Theme.textTertiary)
+                        }
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 12)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+
+                    rowDivider
+
+                    Button {
+                        updater.checkForUpdates(manual: true)
+                    } label: {
+                        HStack(spacing: 12) {
+                            iconTile("arrow.down.circle.fill", tint: Theme.cyan)
+                            rowLabel(
+                                title: "Check for Updates",
+                                subtitle: "Current version \(appVersion)"
+                            )
+                            Spacer(minLength: 8)
+                            if updater.isChecking {
+                                ProgressView()
+                                    .controlSize(.small)
+                                    .tint(Theme.accentBright)
+                            } else {
+                                Image(systemName: "chevron.right")
+                                    .font(.system(size: 11, weight: .semibold))
+                                    .foregroundStyle(Theme.textTertiary)
+                            }
+                        }
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 12)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(updater.isChecking)
                 }
 
                 VStack(spacing: 16) {

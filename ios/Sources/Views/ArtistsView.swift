@@ -33,6 +33,11 @@ struct ArtistsView: View {
         }
         .background(AppBackground())
         .navigationTitle("Artists")
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                SettingsToolbarLink()
+            }
+        }
         .task {
             async let artists: Void = library.loadArtists()
             async let albums: Void = library.loadAlbums()
@@ -221,6 +226,11 @@ struct ArtistDetailView: View {
         .background(AppBackground())
         .navigationTitle(artist.name)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                SettingsToolbarLink()
+            }
+        }
         .task { await reload() }
     }
 

@@ -14,6 +14,10 @@ final class LaunchExperience: ObservableObject {
     func start() {
         guard !hasStarted else { return }
         hasStarted = true
+        if UserDefaults.standard.bool(forKey: SettingsKeys.skipLaunchSplash) {
+            isPresented = false
+            return
+        }
         playStartupSound()
         Task { @MainActor [weak self] in
             // Long enough for the orbit dot to complete one full turn.

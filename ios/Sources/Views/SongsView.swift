@@ -35,6 +35,20 @@ struct SongsView: View {
         }
         .background(AppBackground())
         .navigationTitle("Songs")
+        .toolbar {
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                Button {
+                    shuffleAll()
+                } label: {
+                    Image(systemName: "shuffle")
+                        .font(.system(size: 15, weight: .semibold))
+                }
+                .disabled(library.songs.isEmpty)
+                .accessibilityLabel("Shuffle all songs")
+
+                SettingsToolbarLink()
+            }
+        }
         .task { await library.loadSongs() }
     }
 
@@ -134,6 +148,14 @@ struct SongsView: View {
     private func play(songAt index: Int) {
         guard library.songs.indices.contains(index) else { return }
         if player.playFromUser(library.songs, startingAt: index) {
+            navigation.showNowPlaying = true
+        }
+    }
+
+    private func shuffleAll() {
+        let shuffled = library.songs.shuffled()
+        guard !shuffled.isEmpty else { return }
+        if player.playFromUser(shuffled, startingAt: 0) {
             navigation.showNowPlaying = true
         }
     }
