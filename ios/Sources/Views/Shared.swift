@@ -323,7 +323,9 @@ struct AlbumCard: View {
                 Text(album.name)
                     .font(.system(size: 14.5, weight: .semibold))
                     .foregroundStyle(Theme.textPrimary)
-                    .lineLimit(2)
+                    // Reserve both title lines so one-line and two-line
+                    // albums have identical tile heights (and covers align).
+                    .lineLimit(2, reservesSpace: true)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
 
