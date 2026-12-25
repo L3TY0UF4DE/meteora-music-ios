@@ -8,6 +8,8 @@ struct MeteoraMusicApp: App {
     @StateObject private var launchExperience = LaunchExperience()
     @StateObject private var toasts = ToastCenter()
     @StateObject private var snow = SnowState()
+    @AppStorage("hasSeenHolidayMessage2026") private var hasSeenHolidayMessage = false
+    @State private var showHolidayMessage = false
 
     var body: some Scene {
         WindowGroup {
@@ -26,6 +28,16 @@ struct MeteoraMusicApp: App {
                         .transition(.opacity)
                         .zIndex(20)
                 }
+                if showHolidayMessage {
+                    HolidayGreetingView {
+                        hasSeenHolidayMessage = true
+                        withAnimation(.easeInOut(duration: 0.25)) {
+                            showHolidayMessage = false
+                        }
+                    }
+                    .transition(.opacity)
+                    .zIndex(30)
+                }
             }
             .environmentObject(sessionStore)
             .environmentObject(player)
@@ -36,6 +48,21 @@ struct MeteoraMusicApp: App {
             .tint(Theme.accent)
             .preferredColorScheme(.dark)
             .onAppear { launchExperience.start() }
+            .onChange(of: launchExperience.isPresented) { _, isPresented in
+                if !isPresented { presentHolidayGreetingIfNeeded() }
+            }
+        }
+    }
+
+    private func presentHolidayGreetingIfNeeded() {
+        guard !hasSeenHolidayMessage, !showHolidayMessage else { return }
+        Task { @MainActor in
+            // Let the splash finish fading before the note arrives.
+            try? await Task.sleep(nanoseconds: 360_000_000)
+            guard !hasSeenHolidayMessage, !showHolidayMessage else { return }
+            withAnimation(.easeInOut(duration: 0.35)) {
+                showHolidayMessage = true
+            }
         }
     }
 }

@@ -6,6 +6,7 @@ struct HomeView: View {
     @EnvironmentObject private var sessionStore: SessionStore
     @EnvironmentObject private var library: LibraryStore
     @EnvironmentObject private var navigation: AppNavigation
+    @EnvironmentObject private var snow: SnowState
 
     private var serverName: String {
         sessionStore.session?.displayServerName ?? "your server"
@@ -66,6 +67,18 @@ struct HomeView: View {
                         .font(.system(size: 15, weight: .semibold))
                 }
                 .accessibilityLabel("Settings")
+
+                Button {
+                    withAnimation(.easeInOut(duration: 0.35)) {
+                        snow.toggle()
+                    }
+                } label: {
+                    Image(systemName: "snowflake")
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(snow.isEnabled ? Theme.accentBright : Color.primary)
+                }
+                .accessibilityLabel(snow.isEnabled ? "Turn off snow" : "Let it snow")
+                .accessibilityValue(snow.isEnabled ? "On" : "Off")
             }
         }
         .task { await library.loadRecentAlbums() }
