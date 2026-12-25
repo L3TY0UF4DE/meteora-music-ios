@@ -12,6 +12,7 @@ private enum LyricsViewState: Equatable {
 struct NowPlayingView: View {
     @EnvironmentObject private var player: AudioPlayer
     @EnvironmentObject private var sessionStore: SessionStore
+    @EnvironmentObject private var snow: SnowState
     @Environment(\.dismiss) private var dismiss
 
     @State private var showLyrics = false
@@ -57,6 +58,13 @@ struct NowPlayingView: View {
                         title: "Nothing Playing",
                         message: "Pick a track from your library to start listening."
                     )
+                }
+
+                if snow.isEnabled {
+                    SnowfallView()
+                        .ignoresSafeArea()
+                        .transition(.opacity)
+                        .zIndex(3)
                 }
             }
         }
@@ -264,10 +272,32 @@ struct NowPlayingView: View {
 
     private var transport: some View {
         HStack(spacing: 16) {
-            // Balances the lyrics button so the play button stays centered.
-            Color.clear
-                .frame(width: 44, height: 44)
-                .accessibilityHidden(true)
+            Button {
+                withAnimation(.easeInOut(duration: 0.35)) {
+                    snow.toggle()
+                }
+            } label: {
+                Image(systemName: "snowflake")
+                    .font(.system(size: 18, weight: .semibold))
+                    .foregroundStyle(snow.isEnabled ? Color.white : Color.white.opacity(0.82))
+                    .frame(width: 44, height: 44)
+                    .background(
+                        snow.isEnabled
+                            ? AnyShapeStyle(Theme.accentGradient)
+                            : AnyShapeStyle(Color.white.opacity(0.095)),
+                        in: Circle()
+                    )
+                    .overlay {
+                        Circle().strokeBorder(
+                            .white.opacity(snow.isEnabled ? 0.24 : 0.10),
+                            lineWidth: 0.8
+                        )
+                    }
+                    .contentShape(Circle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(snow.isEnabled ? "Turn off snow" : "Let it snow")
+            .accessibilityValue(snow.isEnabled ? "On" : "Off")
 
             Button {
                 player.previous()

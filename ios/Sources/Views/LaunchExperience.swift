@@ -107,6 +107,9 @@ struct LaunchSplashView: View {
                     .foregroundStyle(.white.opacity(revealed ? 0.42 : 0))
                     .padding(.bottom, 30)
             }
+
+            // Christmas snowfall sits in front so the whole launch is dusted.
+            SnowfallView()
         }
         .ignoresSafeArea()
         .onAppear {

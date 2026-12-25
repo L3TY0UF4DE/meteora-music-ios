@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		A041EAEE7ECAC283A7A640AF /* AudioStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACFB1844BAEAAC5B30023105 /* AudioStats.swift */; };
 		A0E81DA596B9CA9D77699AC1 /* ToastCenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4BB134E1A7158B647C90412 /* ToastCenter.swift */; };
+		A0ECB89C6C0AFB79011A8E0A /* Snowfall.swift in Sources */ = {isa = PBXBuildFile; fileRef = A23BDBD4C25689921E4223F5 /* Snowfall.swift */; };
 		A0FA606A167E74D5D801E9CD /* QueueMenuItems.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3D01D25D9DE370FBB5EB920 /* QueueMenuItems.swift */; };
 		A1934C154167BCE394E3C8EA /* QueueSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADCE769B1DEFF487E559C672 /* QueueSheetView.swift */; };
 		A1C94F99932385D26C4AC6F6 /* ArtworkLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC11AD7C3B3341942DCB3B4F /* ArtworkLoader.swift */; };
@@ -45,6 +46,7 @@
 		A0E32830A3265C7E1A7177CD /* SearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchView.swift; sourceTree = "<group>"; };
 		A13D05C3338C2455279440BD /* Shared.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared.swift; sourceTree = "<group>"; };
 		A222C1E18C08851E13B1468D /* AppNavigation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppNavigation.swift; sourceTree = "<group>"; };
+		A23BDBD4C25689921E4223F5 /* Snowfall.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Snowfall.swift; sourceTree = "<group>"; };
 		A339D45A1FE4BB405E527BDC /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		A3D01D25D9DE370FBB5EB920 /* QueueMenuItems.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueueMenuItems.swift; sourceTree = "<group>"; };
 		A3E5DDAE5FE0A65590406E25 /* LyricsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LyricsService.swift; sourceTree = "<group>"; };
@@ -186,6 +188,7 @@
 				A0E32830A3265C7E1A7177CD,
 				A339D45A1FE4BB405E527BDC,
 				A13D05C3338C2455279440BD,
+				A23BDBD4C25689921E4223F5,
 				AA502D4E622BCE81B9D52E01
 			);
 			path = Views;
@@ -236,6 +239,7 @@
 				AF7FE3C6BE51A741DBA187CB /* in Sources */,
 				ACC74740DC511FDEC08A0BB7 /* in Sources */,
 				A25A8CF1BB4B5B9871DFAE25 /* in Sources */,
+				A0ECB89C6C0AFB79011A8E0A /* in Sources */,
 				A4ACE8E59998034AB5986AD4 /* in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

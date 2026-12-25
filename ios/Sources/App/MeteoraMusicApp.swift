@@ -7,12 +7,20 @@ struct MeteoraMusicApp: App {
     @StateObject private var navigation = AppNavigation()
     @StateObject private var launchExperience = LaunchExperience()
     @StateObject private var toasts = ToastCenter()
+    @StateObject private var snow = SnowState()
 
     var body: some Scene {
         WindowGroup {
             ZStack(alignment: .top) {
                 RootView()
                 ToastHost()
+                if snow.isEnabled {
+                    SnowfallView()
+                        .ignoresSafeArea()
+                        .allowsHitTesting(false)
+                        .transition(.opacity)
+                        .zIndex(15)
+                }
                 if launchExperience.isPresented {
                     LaunchSplashView()
                         .transition(.opacity)
@@ -24,6 +32,7 @@ struct MeteoraMusicApp: App {
             .environmentObject(player.clock)
             .environmentObject(navigation)
             .environmentObject(toasts)
+            .environmentObject(snow)
             .tint(Theme.accent)
             .preferredColorScheme(.dark)
             .onAppear { launchExperience.start() }
