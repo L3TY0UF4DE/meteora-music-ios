@@ -614,30 +614,32 @@ private struct AmbientArtworkView: View {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var image: UIImage?
-    @State private var drift = false
+    @State private var driftStart = Date()
 
     var body: some View {
-        GeometryReader { proxy in
-            ZStack {
-                Color(red: 0.15, green: 0.09, blue: 0.27)
+        TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: reduceMotion)) { timeline in
+            let phase = reduceMotion
+                ? CGFloat.zero
+                : CGFloat(sin(timeline.date.timeIntervalSince(driftStart) * 2 * .pi / 26))
+            GeometryReader { proxy in
+                ZStack {
+                    Color(red: 0.15, green: 0.09, blue: 0.27)
 
-                if let image {
-                    Image(uiImage: image)
-                        .resizable()
-                        .scaledToFill()
-                        .frame(width: proxy.size.width, height: proxy.size.height)
-                        .clipped()
-                        .scaleEffect(1.55)
-                        .blur(radius: 34, opaque: false)
-                        .opacity(0.84)
-                        .offset(
-                            x: reduceMotion ? 0 : (drift ? 28 : -28),
-                            y: reduceMotion ? 0 : (drift ? -18 : 18)
-                        )
+                    if let image {
+                        Image(uiImage: image)
+                            .resizable()
+                            .scaledToFill()
+                            .frame(width: proxy.size.width, height: proxy.size.height)
+                            .clipped()
+                            .scaleEffect(1.55)
+                            .blur(radius: 34, opaque: false)
+                            .opacity(0.84)
+                            .offset(x: phase * 32, y: -phase * 22)
+                    }
                 }
+                .frame(width: proxy.size.width, height: proxy.size.height)
+                .clipped()
             }
-            .frame(width: proxy.size.width, height: proxy.size.height)
-            .clipped()
         }
         .ignoresSafeArea()
         .task(id: url) {
@@ -647,12 +649,6 @@ private struct AmbientArtworkView: View {
                 return
             }
             image = await ArtworkLoader.shared.image(for: url, maxPixelSize: pixelSize)
-        }
-        .onAppear {
-            guard !reduceMotion else { return }
-            withAnimation(.easeInOut(duration: 30).repeatForever(autoreverses: true)) {
-                drift = true
-            }
         }
     }
 }
