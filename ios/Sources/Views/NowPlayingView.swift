@@ -156,10 +156,10 @@ struct NowPlayingView: View {
             }
             LinearGradient(
                 stops: [
-                    .init(color: .black.opacity(0.30), location: 0.0),
-                    .init(color: .black.opacity(0.48), location: 0.42),
-                    .init(color: .black.opacity(0.86), location: 0.78),
-                    .init(color: .black.opacity(0.96), location: 1.0)
+                    .init(color: .black.opacity(0.0), location: 0.0),
+                    .init(color: .black.opacity(0.16), location: 0.42),
+                    .init(color: .black.opacity(0.42), location: 0.78),
+                    .init(color: .black.opacity(0.60), location: 1.0)
                 ],
                 startPoint: .top,
                 endPoint: .bottom
@@ -331,10 +331,11 @@ struct NowPlayingView: View {
                 player.togglePlayPause()
             } label: {
                 ZStack {
-                    Circle()
+                    RoundedRectangle(cornerRadius: player.isPlaying ? 36 : 16, style: .continuous)
                         .fill(.white)
                         .frame(width: 72, height: 72)
                         .shadow(color: .black.opacity(0.36), radius: 16, y: 8)
+                        .animation(.spring(response: 0.38, dampingFraction: 0.78), value: player.isPlaying)
                     if player.isBuffering {
                         ProgressView()
                             .tint(.black)
@@ -345,7 +346,7 @@ struct NowPlayingView: View {
                             .offset(x: player.isPlaying ? 0 : 2)
                     }
                 }
-                .contentShape(Circle())
+                .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel(player.isPlaying ? "Pause" : "Play")
@@ -405,9 +406,11 @@ struct NowPlayingView: View {
             Image(systemName: "speaker.wave.3.fill")
                 .font(.system(size: 12, weight: .semibold))
                 .foregroundStyle(.white.opacity(0.58))
+            AudioRoutePickerButton()
+                .frame(width: 34, height: 40)
         }
         .padding(.horizontal, 12)
-        .frame(height: 36)
+        .frame(height: 44)
         .background(.white.opacity(0.065), in: Capsule())
     }
 
@@ -609,7 +612,9 @@ private struct NowPlayingScrubber: View {
 private struct AmbientArtworkView: View {
     let url: URL
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var image: UIImage?
+    @State private var drift = false
 
     var body: some View {
         GeometryReader { proxy in
@@ -622,9 +627,13 @@ private struct AmbientArtworkView: View {
                         .scaledToFill()
                         .frame(width: proxy.size.width, height: proxy.size.height)
                         .clipped()
-                        .scaleEffect(1.35)
-                        .blur(radius: 52, opaque: false)
-                        .opacity(0.80)
+                        .scaleEffect(1.55)
+                        .blur(radius: 34, opaque: false)
+                        .opacity(0.84)
+                        .offset(
+                            x: reduceMotion ? 0 : (drift ? 28 : -28),
+                            y: reduceMotion ? 0 : (drift ? -18 : 18)
+                        )
                 }
             }
             .frame(width: proxy.size.width, height: proxy.size.height)
@@ -632,12 +641,18 @@ private struct AmbientArtworkView: View {
         }
         .ignoresSafeArea()
         .task(id: url) {
-            let pixelSize = 180
+            let pixelSize = 220
             if let cached = ArtworkLoader.shared.cachedImage(for: url, maxPixelSize: pixelSize) {
                 image = cached
                 return
             }
             image = await ArtworkLoader.shared.image(for: url, maxPixelSize: pixelSize)
+        }
+        .onAppear {
+            guard !reduceMotion else { return }
+            withAnimation(.easeInOut(duration: 30).repeatForever(autoreverses: true)) {
+                drift = true
+            }
         }
     }
 }

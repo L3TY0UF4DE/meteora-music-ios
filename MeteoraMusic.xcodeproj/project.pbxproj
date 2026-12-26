@@ -32,6 +32,7 @@
 		AA34EB2F58903A50AF4841A7 /* JellyfinClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4B0152FAFA0B18D8A6A3C4C /* JellyfinClient.swift */; };
 		AA61FA23154C665E608E1FD3 /* PlaybackReporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA24AD8FB3CEA44F596F4258 /* PlaybackReporter.swift */; };
 		AAF9D71592948DDF76E0E771 /* AppNavigation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A222C1E18C08851E13B1468D /* AppNavigation.swift */; };
+		AB2AEB9827C50C2EB3651239 /* AudioRoutePickerButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = A93075C00C360A54B9A7C120 /* AudioRoutePickerButton.swift */; };
 		ACACA853351E8224315F2D7D /* AlbumsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFB00656B3C02B87AB7E1001 /* AlbumsView.swift */; };
 		ACC74740DC511FDEC08A0BB7 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A339D45A1FE4BB405E527BDC /* SettingsView.swift */; };
 		ACE90EBB27990D0D83A49B44 /* JellyfinModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEF8D0A024BA7C4A7CFFF8B4 /* JellyfinModels.swift */; };
@@ -69,6 +70,7 @@
 		A72C4B9A0F3D5C1385C5BF8A /* NowPlayingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowPlayingView.swift; sourceTree = "<group>"; };
 		A82CD743043AB438ECAB2180 /* MeteoraMusicApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeteoraMusicApp.swift; sourceTree = "<group>"; };
 		A91590F76C399097E32F1F57 /* CredentialStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CredentialStore.swift; sourceTree = "<group>"; };
+		A93075C00C360A54B9A7C120 /* AudioRoutePickerButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioRoutePickerButton.swift; sourceTree = "<group>"; };
 		A9C4093B7E561D35D82E8472 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		AA24AD8FB3CEA44F596F4258 /* PlaybackReporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybackReporter.swift; sourceTree = "<group>"; };
 		AA502D4E622BCE81B9D52E01 /* SongsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongsView.swift; sourceTree = "<group>"; };
@@ -187,6 +189,7 @@
 				AF6D3F88D6ACEC443D7D91E0,
 				AFB00656B3C02B87AB7E1001,
 				AE4AD4D45DF513A820B9C945,
+				A93075C00C360A54B9A7C120,
 				A9C4093B7E561D35D82E8472,
 				A719D2B85B6C76F3FEE02D4A,
 				A51A352CD28349752890BB42,
@@ -242,6 +245,7 @@
 				A573E89F1EF35DED4332501A /* in Sources */,
 				ACACA853351E8224315F2D7D /* in Sources */,
 				A528D398961856C6DE4A27BB /* in Sources */,
+				AB2AEB9827C50C2EB3651239 /* in Sources */,
 				A78BE6E12F5630B95DF25CCA /* in Sources */,
 				AF671C5D64AE00958A1BD014 /* in Sources */,
 				AE493AC8BA7E2529018D10C0 /* in Sources */,
