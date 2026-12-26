@@ -10,6 +10,8 @@ struct SettingsView: View {
     @AppStorage(SettingsKeys.showAudioDetails) private var showAudioDetails = true
     @AppStorage(SettingsKeys.autoOpenNowPlaying) private var autoOpenNowPlaying = true
     @AppStorage(SettingsKeys.skipLaunchSplash) private var skipLaunchSplash = false
+    @AppStorage(SettingsKeys.automaticWhatsNew) private var automaticWhatsNew = true
+    @AppStorage(SettingsKeys.circlePlayButton) private var circlePlayButton = false
 
     @State private var showSignOutConfirmation = false
     @State private var isRefreshing = false
@@ -56,6 +58,20 @@ struct SettingsView: View {
                             title: "Skip splash screen",
                             subtitle: "Go straight into the app on the next launch",
                             tint: Theme.cyan
+                        )
+                    }
+                    .tint(Theme.accent)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 11)
+
+                    rowDivider
+
+                    Toggle(isOn: $circlePlayButton) {
+                        rowLabel(
+                            icon: "circle.fill",
+                            title: "Circle play/pause button",
+                            subtitle: "Keep the button circular when paused too",
+                            tint: Theme.accentBright
                         )
                     }
                     .tint(Theme.accent)
@@ -171,6 +187,18 @@ struct SettingsView: View {
                 }
 
                 section("Updates") {
+                    Toggle(isOn: $automaticWhatsNew) {
+                        rowLabel(
+                            title: "Show release notes after updates",
+                            subtitle: "Automatically show the release-notes card once per new version"
+                        )
+                    }
+                    .tint(Theme.accent)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 11)
+
+                    rowDivider
+
                     Button {
                         updater.showWhatsNew()
                     } label: {

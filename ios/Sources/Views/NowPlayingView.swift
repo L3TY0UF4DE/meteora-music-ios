@@ -14,6 +14,7 @@ struct NowPlayingView: View {
     @EnvironmentObject private var sessionStore: SessionStore
     @EnvironmentObject private var snow: SnowState
     @Environment(\.dismiss) private var dismiss
+    @AppStorage(SettingsKeys.circlePlayButton) private var circlePlayButton = false
 
     @State private var showLyrics = false
     @State private var showQueue = false
@@ -331,7 +332,7 @@ struct NowPlayingView: View {
                 player.togglePlayPause()
             } label: {
                 ZStack {
-                    RoundedRectangle(cornerRadius: player.isPlaying ? 36 : 16, style: .continuous)
+                    RoundedRectangle(cornerRadius: player.isPlaying || circlePlayButton ? 36 : 16, style: .continuous)
                         .fill(.white)
                         .frame(width: 72, height: 72)
                         .shadow(color: .black.opacity(0.36), radius: 16, y: 8)

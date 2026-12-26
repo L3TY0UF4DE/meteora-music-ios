@@ -3,6 +3,7 @@ import SwiftUI
 struct WhatsNewView: View {
     let info: IOSWhatsNewInfo
     let onDismiss: () -> Void
+    let onDisable: () -> Void
 
     private var bullets: [String] {
         IOSWhatsNewDigest.bullets(from: info.notes)
@@ -86,22 +87,33 @@ struct WhatsNewView: View {
                     .fill(.white.opacity(0.10))
                     .frame(height: 1)
 
-                HStack(spacing: 10) {
-                    if let url = info.releaseURL {
-                        Link("View more details on GitHub", destination: url)
-                            .font(.system(size: 12.5, weight: .semibold))
-                            .foregroundStyle(Theme.accentBright)
+                VStack(spacing: 8) {
+                    HStack(spacing: 10) {
+                        if let url = info.releaseURL {
+                            Link("View more details on GitHub", destination: url)
+                                .font(.system(size: 12.5, weight: .semibold))
+                                .foregroundStyle(Theme.accentBright)
+                        }
+
+                        Spacer(minLength: 8)
+
+                        Button("Continue") {
+                            onDismiss()
+                        }
+                        .buttonStyle(PrimaryPillButtonStyle())
                     }
 
-                    Spacer(minLength: 8)
-
-                    Button("Continue") {
-                        onDismiss()
+                    Button("Don't show again") {
+                        onDisable()
                     }
-                    .buttonStyle(PrimaryPillButtonStyle())
+                    .font(.system(size: 11.5, weight: .semibold))
+                    .foregroundStyle(.white.opacity(0.48))
+                    .buttonStyle(.plain)
+                    .padding(.vertical, 4)
+                    .accessibilityHint("Stop showing automatic release notes after updates. You can turn this back on in Settings.")
                 }
                 .padding(.horizontal, 20)
-                .padding(.vertical, 14)
+                .padding(.vertical, 10)
             }
             .frame(maxWidth: 390, maxHeight: 570)
             .background(

@@ -117,6 +117,7 @@ final class IOSUpdateController: ObservableObject {
     /// show the What's New card.
     func presentWhatsNewIfNeededAfterLaunch() {
         guard whatsNew == nil, !whatsNewFetchInFlight else { return }
+        guard SettingsKeys.shouldShowAutomaticWhatsNew else { return }
         guard UserDefaults.standard.string(forKey: Self.lastSeenWhatsNewKey) != currentVersion else { return }
         whatsNewFetchInFlight = true
 
@@ -177,6 +178,14 @@ final class IOSUpdateController: ObservableObject {
     }
 
     func dismissWhatsNew() {
+        whatsNew = nil
+    }
+
+    /// "Don't show again": stop the automatic card for this and future
+    /// versions. The menu/Settings action can still open release notes.
+    func disableAutomaticWhatsNew() {
+        UserDefaults.standard.set(false, forKey: SettingsKeys.automaticWhatsNew)
+        UserDefaults.standard.set(currentVersion, forKey: Self.lastSeenWhatsNewKey)
         whatsNew = nil
     }
 
