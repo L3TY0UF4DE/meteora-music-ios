@@ -67,7 +67,7 @@ METEORA_PASS=secret \
 ## Install on your iPhone
 
 **Unsigned IPA:** the [latest GitHub Release](https://github.com/L3TY0UF4DE/meteora-music-ios/releases/latest) includes
-`Meteora.Music.1.3.0-unsigned.ipa`. It is **unsigned** — no signing certificate,
+`Meteora.Music.1.3.1-unsigned.ipa`. It is **unsigned** — no signing certificate,
 provisioning profile, team ID, device UDID or other device-specific data — and
 therefore will not install on an iPhone as-is. Re-sign it with your own Apple ID
 using Xcode, AltStore, Sideloadly, or a similar tool before installing.
