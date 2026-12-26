@@ -1,5 +1,9 @@
 # Meteora Music for iPhone
 
+> **This repository is archived and no longer maintained.**
+>
+> Development has moved to **[Meteora Music Mobile](https://github.com/L3TY0UF4DE/meteora-music-mobile)**. Please use the new repository for the latest releases, issues, and pull requests.
+
 A native SwiftUI Jellyfin music client for iOS. It streams the **original file**
 from your server, so the codec, sample rate, bit depth, bitrate and channel
 count shown in the app are exactly what you're hearing.
