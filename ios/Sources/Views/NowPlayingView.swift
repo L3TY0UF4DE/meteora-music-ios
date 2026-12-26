@@ -618,9 +618,9 @@ private struct AmbientArtworkView: View {
 
     var body: some View {
         TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: reduceMotion)) { timeline in
-            let phase = reduceMotion
-                ? CGFloat.zero
-                : CGFloat(sin(timeline.date.timeIntervalSince(driftStart) * 2 * .pi / 26))
+            let elapsed = timeline.date.timeIntervalSince(driftStart)
+            let xPhase = reduceMotion ? CGFloat.zero : CGFloat(sin(elapsed * 2 * .pi / 24))
+            let yPhase = reduceMotion ? CGFloat.zero : CGFloat(sin(elapsed * 2 * .pi / 18))
             GeometryReader { proxy in
                 ZStack {
                     Color(red: 0.15, green: 0.09, blue: 0.27)
@@ -634,7 +634,7 @@ private struct AmbientArtworkView: View {
                             .scaleEffect(1.55)
                             .blur(radius: 34, opaque: false)
                             .opacity(0.84)
-                            .offset(x: phase * 32, y: -phase * 22)
+                            .offset(x: xPhase * 34, y: yPhase * 26)
                     }
                 }
                 .frame(width: proxy.size.width, height: proxy.size.height)
