@@ -7,9 +7,11 @@ struct HomeView: View {
     @EnvironmentObject private var library: LibraryStore
     @EnvironmentObject private var navigation: AppNavigation
     @EnvironmentObject private var snow: SnowState
+    @EnvironmentObject private var player: AudioPlayer
 
     @State private var showSantaGame = false
     @State private var lastSnowLongPressAt = Date.distantPast
+    @State private var resumeSnapshot: PlaybackResumeSnapshot?
 
     private var serverName: String {
         sessionStore.session?.displayServerName ?? "your server"
@@ -94,6 +96,7 @@ struct HomeView: View {
             }
         }
         .task { await library.loadRecentAlbums() }
+        .onAppear { resumeSnapshot = PlaybackResumeStore.load() }
         .fullScreenCover(isPresented: $showSantaGame) {
             SantaGameView()
         }
@@ -143,6 +146,10 @@ struct HomeView: View {
             LazyVStack(alignment: .leading, spacing: 26) {
                 heroCard
 
+                if let resume = resumeSnapshot, player.currentItem == nil {
+                    restoreQueueCard(resume)
+                }
+
                 if let error = library.refreshError {
                     refreshBanner(error)
                 }
@@ -179,6 +186,52 @@ struct HomeView: View {
             .padding(.bottom, 32)
         }
         .refreshable { await library.refreshHome() }
+    }
+
+    private func restoreQueueCard(_ snapshot: PlaybackResumeSnapshot) -> some View {
+        Button {
+            player.restoreResume(snapshot)
+            resumeSnapshot = nil
+            navigation.showNowPlaying = true
+        } label: {
+            HStack(spacing: 13) {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 13, style: .continuous)
+                        .fill(Theme.accentGradient)
+                    Image(systemName: "clock.arrow.circlepath")
+                        .font(.system(size: 19, weight: .semibold))
+                        .foregroundStyle(.white)
+                }
+                .frame(width: 46, height: 46)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("RESTORE QUEUE")
+                        .font(.system(size: 10.5, weight: .semibold))
+                        .tracking(1.3)
+                        .foregroundStyle(Theme.accentBright)
+                    Text(snapshot.currentItem?.name ?? "Previous queue")
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(.white)
+                        .lineLimit(1)
+                    Text("Resume at \(Fmt.time(snapshot.position)) · \(snapshot.upcomingCount) \(snapshot.upcomingCount == 1 ? "track" : "tracks")")
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundStyle(Theme.textSecondary)
+                }
+
+                Spacer(minLength: 8)
+
+                Image(systemName: "play.fill")
+                    .font(.system(size: 12, weight: .bold))
+                    .foregroundStyle(.white)
+                    .frame(width: 34, height: 34)
+                    .background(Theme.accent.opacity(0.25), in: Circle())
+            }
+            .padding(14)
+            .cardSurface(radius: 20)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Restore queue, \(snapshot.currentItem?.name ?? "previous track"), at \(Fmt.time(snapshot.position))")
     }
 
     private var heroCard: some View {

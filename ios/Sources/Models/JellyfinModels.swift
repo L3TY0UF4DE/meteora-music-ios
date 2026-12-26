@@ -138,7 +138,7 @@ struct JellyfinPlaybackStopInfo: Encodable {
 
 // MARK: - Media
 
-struct MediaItem: Decodable, Identifiable, Hashable {
+struct MediaItem: Codable, Identifiable, Hashable {
     let id: String
     let name: String
     let type: String?
@@ -216,7 +216,7 @@ struct MediaItem: Decodable, Identifiable, Hashable {
     }
 }
 
-struct MediaSource: Decodable, Hashable {
+struct MediaSource: Codable, Hashable {
     let id: String?
     let name: String?
     let container: String?
@@ -226,7 +226,7 @@ struct MediaSource: Decodable, Hashable {
     let mediaStreams: [MediaStream]?
 }
 
-struct MediaStream: Decodable, Hashable {
+struct MediaStream: Codable, Hashable {
     let type: String?
     let index: Int?
     let codec: String?

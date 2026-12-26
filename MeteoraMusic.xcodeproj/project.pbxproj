@@ -26,6 +26,7 @@
 		A60991E1A1378CA16A499013 /* meteora-startup.wav in Resources */ = {isa = PBXBuildFile; fileRef = A4CFDB5F4120DACD90C401B7 /* meteora-startup.wav */; };
 		A617B5A270E38CA494A9062E /* AppTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABDCA2824CB96EF1E8E0D114 /* AppTokens.swift */; };
 		A78BE6E12F5630B95DF25CCA /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9C4093B7E561D35D82E8472 /* HomeView.swift */; };
+		A7946467675BFF382B038E4A /* PlaybackResume.swift in Sources */ = {isa = PBXBuildFile; fileRef = A024B67D1D353C432D4D2E45 /* PlaybackResume.swift */; };
 		A7F4043F0CE1761E85C87663 /* WhatsNewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE84E782525478766022E9DA /* WhatsNewView.swift */; };
 		A8EF0AAD5735328C127BB002 /* SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAFBB293F3810D0E0B6AA2F5 /* SessionStore.swift */; };
 		AA34EB2F58903A50AF4841A7 /* JellyfinClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4B0152FAFA0B18D8A6A3C4C /* JellyfinClient.swift */; };
@@ -46,6 +47,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		A024B67D1D353C432D4D2E45 /* PlaybackResume.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybackResume.swift; sourceTree = "<group>"; };
 		A0E32830A3265C7E1A7177CD /* SearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchView.swift; sourceTree = "<group>"; };
 		A13D05C3338C2455279440BD /* Shared.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared.swift; sourceTree = "<group>"; };
 		A156C4A3F43316C2421A8EBC /* SantaGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SantaGameView.swift; sourceTree = "<group>"; };
@@ -135,7 +137,8 @@
 			children = (
 				AA5445312588B02777A110EB,
 				AB43559A333A9C63C66BB313,
-				AA24AD8FB3CEA44F596F4258
+				AA24AD8FB3CEA44F596F4258,
+				A024B67D1D353C432D4D2E45
 			);
 			path = Player;
 			sourceTree = "<group>";
@@ -231,6 +234,7 @@
 				A3F8BE266B48A8819A32D56B /* in Sources */,
 				A29EAEFA3148E7C8695C0292 /* in Sources */,
 				AA61FA23154C665E608E1FD3 /* in Sources */,
+				A7946467675BFF382B038E4A /* in Sources */,
 				A617B5A270E38CA494A9062E /* in Sources */,
 				A1C94F99932385D26C4AC6F6 /* in Sources */,
 				A2713F26A67BCEA30E8C1F50 /* in Sources */,
